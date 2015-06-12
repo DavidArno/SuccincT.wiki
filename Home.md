@@ -1,5 +1,5 @@
 ## Succinc\<T\> ##
-### Bringing functional programming to the C# masses ###
+#### Bringing functional programming to the C# masses ####
 ----------
 
 ### Introduction ###
@@ -23,12 +23,12 @@ The following things will (hopefully) be happening soon:
 - A Nuget package so it can easily be incorporated into your existing projects.
 
 ### Features ###
-**Discriminated Unions**
+#### Discriminated Unions ####
 Succinc\<T\> provides a set of union types (`Union<T1,T2>` through to `Union<T1,T2,T3,T4>`) where an instance will hold exactly one value of one of the specified types. In addition, it provides the likes of [`Option<T>`](Option_T_) that can have the value `Some<T>` or `None`.
 
 Succinc\<T\> uses [`Option<T>`](Option_T_) to provide replacements for the .NET basic types' `TryParse()` methods and `Enum.Parse()`. In all cases, these are extension methods to `string` and they return `Some<T>` on a successful parse and `None` when the string is not a valid value for that type. No more `out` parameters!
 
-**Pattern Matching**
+#### Pattern Matching ####
 Succinc\<T\> can pattern match values, unions etc in a way similar to F#'s pattern matching features. It uses a fluent syntax to achieve this. Some examples of its abilities:
 
 ```csharp
@@ -55,7 +55,7 @@ Succinc\<T\> can pattern match values, unions etc in a way similar to F#'s patte
     }
 ```
 
-**Functional Composition**
+#### Functional Composition ####
 Succinc\<T\> supports functional composition. A parameter can be supplied to a mnulti-parameter method and a new function will be returned that takes the remaining parameters. For example:
 
 ```csharp
