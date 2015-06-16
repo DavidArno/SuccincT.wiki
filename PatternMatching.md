@@ -1,7 +1,7 @@
 ## Pattern Matching ##
 #### Succinc\<T\> pattern matching guide ####
 ----------
-Succinc\<T\>'s pattern matching features are heavily inspired by (ie, shamelessly stolen from) pattern matching in F#. As such, much of this guide simply re-uses F# examples from various pattern matching tutorials, attributing them as it goes.
+Succinc\<T\>'s pattern matching features are heavily inspired by (ie, shamelessly stolen from) pattern matching in F#. As such, some of this guide will simply re-use F# examples from various pattern matching tutorials, attributing them as it goes. 
 
 One significant different between Succinc\<T\>'s pattern matching and F#'s is what happens when a case isn't covered. F# will give you a compiler error. Succinc\<T\> can't do this and so instead will throw a `NoMatchException` if no match is made when evaluated.
 
