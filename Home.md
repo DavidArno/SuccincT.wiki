@@ -1,26 +1,10 @@
 ## Succinc\<T\> ##
-#### Bringing functional programming to the C# masses ####
+#### Discriminated unions, pattern matching and functional composition for C# ####
 ----------
+**Current release: v1.0.0**
 
-### Introduction ###
-**Succinc\<T\>** is a small .NET framework that started out as a means of providing an elegant solution to the problem of functions that need return a success state and value, or a failure state. Initially, it consisted of a few parser methods that returned an `ISuccess<T>` result. Then I started learning F#...
-
-Now Succinc\<T\> has grown into a library that provides discriminated unions, pattern matching and functional composition for C#, in addition to providing a set of value parsers that neatly return [`Option<T>`](Option_T_).
-
-### Release Plans ###
-Succinc\<T\> is currently in beta. As such:
-
-- There is currently no version number.
-- There is no Nuget package yet. If you want to use this code, please clone it and build the solution in VS2013/15.
-- Breaking changes are likely. The chances of this are diminishing, but please note that equality comparisons for unions have not yet been implemented and so this behaviour will change significantly when they are.
-- The documentation is woefully incomplete and what's there is likely incorrect due to the number of changes made recently.
-
-The following things will (hopefully) be happening soon:
-
-- Implement proper `Equals` and `==` behaviour for unions and options.
-- Implement `.Match<T>...Result()` for non-union data. Currently, non-union pattern matching can only invoke an `Action<T>` on match, not return the result of a `Func<TValue,TResult>`. This needs adding.
-- Update/redo all the docs, examples, public class comments etc. (this is the start of that).
-- A Nuget package so it can easily be incorporated into your existing projects.
+### Release Notes ###
+This is the initial release.
 
 ### Features ###
 #### Discriminated Unions ####
@@ -67,3 +51,11 @@ Succinc\<T\> supports functional composition. A parameter can be supplied to a m
     var result = times8(9); // <- result == 72
 ```
 
+### Types ###
+The following types are defined by Succinc\<T\>. Links will appear as the pages for each one gets written.
+
+- [Option<T>](Option_T_)
+- Union<T1,T2>
+- Union<T1,T2,T3>
+- Union<T1,T2,T3,T4>
+- ValueOrError
