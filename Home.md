@@ -1,10 +1,16 @@
 ## Succinc\<T\> ##
 #### Discriminated unions, pattern matching and functional composition for C# ####
 ----------
-**Current release: v1.0.0**
+**Current release: v1.1.0**
 
 ### Release Notes ###
-This is the initial release.
+**v1.1.0**
+
+1. Improved behaviour for `Do()` and `Else()` in patterns. Previously, these had to be lambdas, even if the value wasn't required. Now, simple expressions are supported too.
+2. The functional composition aspects of Succinc\<T\> have been expanded to support tail composition. This whole area needs proper documentation, which will appear soon.
+ 
+**v1.0.0**
+This was the initial release.
 
 ### Features ###
 #### Discriminated Unions ####
