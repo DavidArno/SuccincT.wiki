@@ -11,11 +11,22 @@ Succinc\<T\>'s built-in types (`Union<T1, T2> ... Union<T1, T2, T3, T4>`, `Optio
 The generalised syntax for patterns can be expressed using BNF-like syntax. There are two types of match. Firstly, matching and returning a value:
 
     result = {item}.Match().To<{result type}>()
-                  [.With({value})[.Or({value})]... .Do({item} => {result type expression} |
-                  [.Where({item} => {boolean expression}).Do({result type expression}]...
-                  [.Else({item} => {boolean expression})]
+                   [WithExpression | WhereExpression ]...
+                   [ElseExpression]
                    .Result();
 
+    WithExpression ==> 
+	   .With({value})[.Or({value})]... .Do({item} => {result type expression} |
+       .With({value})[.Or({value})]... .Do({result type expression})
+
+    WhereExpression ==>
+       .Where({item} => {boolean expression}).Do({item} => {result type expression} |
+       .Where({item} => {boolean expression}).Do({result type expression})
+	
+    ElseExpression ==>
+        .Else({item} => {boolean expression}) |
+        .Else({boolean expression})
+                  
 And the alternative is a match that invokes a void expression (ie, an `Action<{item type}>`):
 
     {item}.Match()

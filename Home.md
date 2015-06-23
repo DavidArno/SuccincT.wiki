@@ -1,9 +1,19 @@
 ## Succinc\<T\> ##
-#### Discriminated unions, pattern matching and functional composition for C# ####
+#### Discriminated unions, pattern matching and partial applications for C# ####
 ----------
-**Current release: v1.1.0**
+**Current release: v1.2.0**
 
 ### Release Notes ###
+**v1.2.0**
+
+1. **Breaking change:** Previously, the partial application functionality was incorrectly referred to as *functional composition*. The code and docs have been updated to use the correct term. This has involved a change of namespace and method name for partial applications. Whilst Succinc\<T\> aims to adopt semantic versioning, those rules have been broken here. The user base is still small as is assumed to be composed of early adopters who are prepared to fix code broken by this change. To fix affected code:
+
+	a. Change `SuccincT.FunctionalComposition` namespace imports to `SuccincT.PartialApplications`.
+	b. Change all `xx.Compose(...)` occurances to `xx.Apply(...)`
+    c. Change all `xx.TailCompose(...)` occurances to `xx.TailApply(...)`
+
+2.  Tail-application functionality has been expanded to support methods with optional tail parameters (which do not match the `Action` delegates).
+
 **v1.1.0**
 
 1. Improved behaviour for `Do()` and `Else()` in patterns. Previously, these had to be lambdas, even if the value wasn't required. Now, simple expressions are supported too.
@@ -47,15 +57,16 @@ Succinc\<T\> can pattern match values, unions etc in a way similar to F#'s patte
 
 See the [Succinc\<T\> pattern matching guide](PatternMatching) for more details.
 
-#### Functional Composition ####
-Succinc\<T\> supports functional composition. A parameter can be supplied to a mnulti-parameter method and a new function will be returned that takes the remaining parameters. For example:
+#### Partial Applications ####
+Succinc\<T\> supports partial function applications. A parameter can be supplied to a multi-parameter method and a new function will be returned that takes the remaining parameters. For example:
 
 ```csharp
-
-    Func<int,int> times = (p1, p2) => p1 * p2;
-    var times8 = times.Compose(8);
-    var result = times8(9); // <- result == 72
+Func<int,int> times = (p1, p2) => p1 * p2;
+var times8 = times.Apply(8);
+var result = times8(9); // <- result == 72
 ```
+
+See the [Succinc\<T\> partial applications guide](PartialFunctionApplications) for more details.
 
 ### Types ###
 The following types are defined by Succinc\<T\>. Links will appear as the pages for each one gets written.
