@@ -9,6 +9,25 @@ Provides an optional value of type T. Modelled on F# options. Either contains a 
 ### Construction ###
 Instances of `Option<T>` cannot be created directly. Instead use the two static methods `Option<T>.None()` and `Option<T>.Some(T value)`.
 
+### Equality ###
+Whilst `Option<T>` is a class, not a struct, it overrides both `Equals` and the `==` & `!=` operator pair to provide value-based equality, as demonstrated by the following code:
+
+````csharp
+var a = Option<int>.Some(1);
+var b = Option<int>.Some(1);
+var c = Option<int>.Some(2);
+var d = Option<int>.None();
+var e = Option<int>.None();
+
+// The following expressions are all true
+a == a
+a == b
+a != c
+d == e
+b.Equals(c)
+d.Equals(e)
+````
+
 ### Functional Use ###
 `Option<T>` uses Succinc\<T\>'s pattern matching capabilities to perform an action or generate a result according to its value. Two versions of the match method are directly supported by `Option<T>`:
 
@@ -67,7 +86,7 @@ The `Else` function is used if no match was found. The option itself is passed a
 
 **If no match is found, and no `Else()` defined, a `SuccincT.PatternMatchers.NoMatchException` will be thrown**
 
-
+For further details see the [pattern matching options guide](PatternMatchingOptions).
 ### Imperative Use ###
 As an alternative to using an option in a functional style, its value can be directly accessed by more traditional, imperative style C# code. Two read-only properties are provided for this purpose:
 
@@ -82,3 +101,4 @@ True if the option has a value; else false.
     public T Value { get; }**
 
 If `HasValue` is true, this will return the value held by the option. Otherwise an `InvalidOperationException` will be thrown.
+

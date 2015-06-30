@@ -22,11 +22,31 @@ Creates an instance of `ValueOrError` holding a value. If `value` is `null`, an 
 Creates an instance of `ValueOrError` holding an error. If `error` is `null`, an `ArgumentNullException` will be thrown.
 
 ### Equality ###
-`ValueOrError` instances use value comparison for equality:
+`ValueOrError` is a class, not a struct, but it overrides both `Equals` and the `==` & `!=` operator pair, so instances use value comparison for equality. The following rules apply to equality:
 
 - If an instance of `ValueOrError` holds a value, then it will equal another instance if that also hold a value and that value has the same string content.
 - If an instance of `ValueOrError` holds an error, then it will equal another instance if that also hold an error and that error has the same string content.
 
+This can be expressed this in code with the following.
+````csharp
+var valA = ValueOrError.WithValue("abc");
+var valB = ValueOrError.WithValue("abc");
+var valC = ValueOrError.WithValue("def");
+var errA = ValueOrError.WithError("abc");
+var errB = ValueOrError.WithError("abc");
+var errC = ValueOrError.WithError("def");
+
+// The following expressions are all true:
+valA == valA
+valA == valB
+valB != valC
+valA.Equals(valA)
+valA != errA
+errA == errA
+errA == errB
+errB != errC
+errA.Equals(errB)
+````
 ### Functional Use ###
 `ValueOrError` uses Succinc\<T\>'s pattern matching capabilities to perform an action or generate a result according to its value/error state. Two versions of the match method are directly supported by `ValueOrError`:
 
