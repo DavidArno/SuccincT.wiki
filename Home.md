@@ -1,10 +1,10 @@
 ## Succinc\<T\> ##
 #### Discriminated unions, pattern matching and partial applications for C# ####
 ----------
-**Current release: v1.3.1**
+**Current release: v1.3.2**
 
 ### Release Notes ###
-**v1.3.1**
+**v1.3.2**
 
 1. Fix for bug [Union<T1, T2> comparisons are broken](https://github.com/DavidArno/SuccincT/issues/1) 
 2. Fix for bug [value equality for Union\<T1, T2, T3\> and Union\<T1, T2, T3\> hasn't been implemented](https://github.com/DavidArno/SuccincT/issues/2)
