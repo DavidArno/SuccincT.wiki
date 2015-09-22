@@ -15,7 +15,7 @@ let num2 = double num1
 
 Walking through what's happening:
 
-1. `multiple` is defined as a function that takes two parameters and returns the result of multiplying them together.
+1. `multiply` is defined as a function that takes two parameters and returns the result of multiplying them together.
 2. an invocation of `multiply` is partially specified (partially applied) by supplying a parameter `2`. This results in a new function that is assigned to `double`, which is a new function that requires just one parameter.
 3. `num1` is supplied to `double`, which fully applies its parameters and so it's invoked, which in turn invokes `multiply`, yielding `20`, which is assigned to `num2`.
 
@@ -66,7 +66,7 @@ Having done that, we can then use `multiply.Apply(...` as before.
 ### Going beyond functional programming: `TailApply` ###
 In the standard functional programming world, it is taken for granted that partial function application involves supplying the first n parameters of a method to get back a partially applied function. With the .NET Framework though (and plenty of other code), there exists an anti-pattern that can benefit from turning this convention on its head.
 
-The anti-pattern is the use of boolean parameters, often as the last parameter, and often as an optional parameter. What makes this behaviour an anti-pattern is that the `true`/`false` at the end of the method call gives no clue as to what's happening. The combination of vague method name and a boolean parameter heavily obfuscates the functionality, forcing the user to refer to further documentation to figure out what's going on.
+The anti-pattern is the use of boolean parameters, often as the last parameter, and often as an optional parameter. What makes this behaviour an anti-pattern is that the `true`/`false` at the end of the method call gives no clue as to what's happening, beyond often making it really obvious that it should be two separate methods. The combination of vague method name and a boolean parameter heavily obfuscates the functionality, forcing the user to refer to further documentation to figure out what's going on.
 
 By way of an example, consider the `Directory.Delete()` method. Call `Directory.Delete(someDir)` or `Directory.Delete(SomeDir, false)` and it will delete `SomeDir` if empty. Change it to `Directory.Delete(SomeDir, true)` and a monster `delete everything in its path` method is unleashed. Being a core feature of the framework, you probably knew this. You only know it though through reading the docs; not through looking at the method name and parameter.
 

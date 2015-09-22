@@ -4,23 +4,25 @@
 #### Introduction ####
 This pattern matching guide is split into the following sections:
 
-- [Pattern matching on `Union<T1, T2>`, `Union<T1, T2, T3>` and `Union<T1, T2, T3, T4>`](PatternMatchingUnions).
-- [Pattern matching on `Option<T>`](PatternMatchingOptions)
+- [Pattern matching on discriminated unions](PatternMatchingUnions).
+- [Pattern matching on options](PatternMatchingOptions)
 - [Pattern matching on `ValueOrError`](PatternMatchingValueOrError)
-- **Pattern matching on all other types - Covered here**.
+- [Pattern matching on tuples](PatternMatchingTuples)
+- [Pattern matching on `ITupleMatchable`](PatternMatchingITupleMatchable)
+- Pattern matching on all other types - Covered here.
 
-Pattern matching on general types is achieved via a single extension method, `Match()`.  By itself, this then starts a fluent chain of functions that express an action pattern matching expression, in other words, a method or lambda of type `void A(T valueMatched)` is executed.
+Pattern matching on general types is achieved via a single extension method, `Match()`. This then starts a fluent chain of functions that describe an action-based pattern matching expression. In other words, the method or lambda of type `void A(T valueMatched)` associated with the matching pattern is executed.
 
-Obviously the reasons behind pattern matching is to supply a more functional style to the code. As such, it is common to want to return a value from the match. This is achieved by chaining the functions after `Match().To<ResultType>()`. The reason for using `To<T>()` rather than just providing a second `Match` is due to the way C# handles generics and methods. The rule is simple: either all type parameters can be inferred ans so none need be specified, or all type parameters must be specified. As such, the following style would have to be used when, in this case, matching on an int and returning a string:
+Obviously the reasons behind pattern matching is to supply a more functional style to the code. As such, it is common to want to return a value from the match. This is achieved by chaining the functions after `Match().To<ResultType>()`. The reason for using `To<T>()` rather than just providing a second `Match` variant, that returns `T` is due to the way C# handles generics and methods. The rule is simple: either all type parameters can be inferred and so none need be specified, or all type parameters must be specified. As such, the following style would have to be used when, in this case, matching on an `int` and returning a `string`:
 
 ````csharp
-100.Match<int, string>()...
+var result = 100.Match<int, string>()...
 ````
 
 By using `Match().To<ResultType>()`, this becomes:
 
 ````csharp
-100.Match().To<string>()...
+var result = 100.Match().To<string>()...
 ````
 
 It's a subtle change, but in my opinion it aids readability as the type parameter is focused solely on the return type, rather than restating the value/reference type to be matched.
@@ -42,16 +44,24 @@ The generalised syntax for patterns can be expressed using BNF-like syntax. As p
        .Where({item} => {boolean expression}).Do({result type expression})
 	
     ElseExpression ==>
-        .Else({item} => {boolean expression}) |
-        .Else({boolean expression})
+        .Else({item} => {result type expression}) |
+        .Else({result type expression})
                   
 And the alternative is a match that invokes a void expression (ie, an `Action<{item type}>`):
 
     {item}.Match()
-         [.With({value})[.Or({value})]... .Do({void expression}) |
-          .Where({item} => {void expression}).Do({void expression})]... 
-         [.Else({item} => {void expression})]
+          [WithExpression | WhereExpression ]...
+          [ElseExpression]
           .Exec();
+
+    WithExpression ==> 
+	   .With({value})[.Or({value})]... .Do({item} => {action}
+
+    WhereExpression ==>
+       .Where({item} => {boolean expression}).Do({item} => {action}
+	
+    ElseExpression ==>
+        .Else({item} => {action})
 
 To explain the above syntax:
 

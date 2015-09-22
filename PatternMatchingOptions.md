@@ -7,6 +7,7 @@ This pattern matching guide is split into the following sections:
 - [Pattern matching on `Union<T1, T2>`, `Union<T1, T2, T3>` and `Union<T1, T2, T3, T4>`](PatternMatchingUnions).
 - **Pattern matching on `Option<T>` - Covered here**.
 - [Pattern matching on `ValueOrError`](PatternMatchingValueOrError)
+- [Pattern matching on tuples](PatternMatchingTuples)
 - [Pattern matching on all other types](PatternMatchingOtherTypes)
 
 An [`Option<T>`](Option_T_) can contain some value of `T`, or [`None`](None). Pattern matching on options therefore consists of matching values, via `Some()` and matching nothing, via `None()`.
