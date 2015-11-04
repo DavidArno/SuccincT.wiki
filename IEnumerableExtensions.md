@@ -15,7 +15,7 @@ Succinc\<T\> provides alternatives to these methods by returning an `Option<T>`,
 
 The extension methods supplied by Succinc\<T\> are:
 
-- [ElementAtOrNone](IEnumerableExtensions#Element-At-Or-None)
+- [ElementAtOrNone](#ElementAtOrNone)
 - [FirstOrNone](`FirstOrNone`)
 - [LastOrNone](`LastOrNone`)
 - [SingleOrNone](`SingleOrNone`)
