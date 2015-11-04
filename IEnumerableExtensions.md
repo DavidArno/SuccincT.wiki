@@ -15,12 +15,12 @@ Succinc\<T\> provides alternatives to these methods by returning an `Option<T>`,
 
 The extension methods supplied by Succinc\<T\> are:
 
-- [ElementAtOrNone](#ElementAtOrNone)
-- [FirstOrNone](`FirstOrNone`)
-- [LastOrNone](`LastOrNone`)
-- [SingleOrNone](`SingleOrNone`)
+- `ElementAtOrNone`
+- `FirstOrNone`
+- `LastOrNone`
+- `SingleOrNone`
 
-### [ElementAtOrNone](#Element-At-Or-None) ###
+### ElementAtOrNone ###
 ````csharp
     public Option<T> IEnumerable<T>.ElementAtOrNone(int index)
 ````
