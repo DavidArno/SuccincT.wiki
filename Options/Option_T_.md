@@ -42,7 +42,8 @@ The format of an option match pattern is as follows:
     option.Match()
           .Some()<optional guard>.Do(value => action on value)
           .None().Do(() => action on no value)
-          .Else(option => action on option when no match)
+          [.Else(option => action on option when no match) |
+           .IgnoreElse()]
           .Exec()
 
 `Some()` can take an optional guard of two forms:
@@ -54,9 +55,9 @@ Multiple `Some()` expressions may be defined. Each is compared in turn again the
 
 Multiple `None()` expressions can be defined, but - as [`None`](None) has no value, the first will match if the option has no value and so subsequent definitions, and associated actions, will always be ignored.
 
-The `Else` action is used if no match was found. The option itself is passed as a parameter to the associated action.
+The `Else` action is used if no match was found. The option itself is passed as a parameter to the associated action. If no action is required when no match occurs, `IgnoreElse` can be used instead.
 
-**If no match is found, and no `Else()` defined, a `SuccincT.PatternMatchers.NoMatchException` will be thrown**
+**If no match is found, and no `Else()` or `IgnoreElse` is defined, a `SuccincT.PatternMatchers.NoMatchException` will be thrown**
 
 
 #### Match\<TResult\>() ####

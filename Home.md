@@ -1,12 +1,13 @@
 ## Succinc\<T\> ##
 #### Discriminated unions, pattern matching and partial applications for C# ####
 ----------
-**Current release: v1.4.1**
+**Current release: v1.5.0**
 
 ### Release Notes ###
-**v1.4.1**
+**v1.5.0**
 
-1. Changed Succinc\<T\> to be a portable class library (PCL). This then allows other PCL's to use Succinc\<T\>. It should have had no other effect.
+1. Added new extension methods for `IEnumerable<T>`: `FirstOrNone`, `LastOrNone`, `SingleOrNone` and `ElementAtOrNone`. These are equivalent to the XxxOrDefault methods, except they return `Option<T>` with a value or, if no match, `None` rather than a default value. 
+2. Added an `IgnoreElse()` method, that does the same as `Else((params...) => { })`, for all Exec matchers. This can be used in situations where no action need be performed when there's no match. 
 
 ----------
 
@@ -19,6 +20,8 @@
 Succinc\<T\> provides a set of union types ([`Union<T1, T2>`](UnionT1T2), [`Union<T1, T2, T3>`](UnionT1T2T3) and [`Union<T1, T2, T3, T4>`](UnionT1T2T3T4))  where an instance will hold exactly one value of one of the specified types. In addition, it provides the likes of [`Option<T>`](Option_T_) that can have the value `Some<T>` or [`None`](None).
 
 Succinc\<T\> uses [`Option<T>`](Option_T_) to provide replacements for the .NET basic types' `TryParse()` methods and `Enum.Parse()`. In all cases, these are extension methods to `string` and they return `Some<T>` on a successful parse and [`None`](None) when the string is not a valid value for that type. No more `out` parameters!
+
+Further Succinc\<T\> uses [`Option<T>`](Option_T_) to [provide replacements for the XxxxOrDefault LINQ extension methods on `IEnumerable<T>`](IEnumerableExtensions). In all cases, these new extension methods, eg `FirstOrNone<T>()` return an option with a value if a match occurred, or `None` if not.
 
 #### Pattern Matching ####
 Succinc\<T\> can pattern match values, tuples, unions etc in a way similar to F#'s pattern matching features. It uses a fluent syntax to achieve this. Some examples of its abilities:

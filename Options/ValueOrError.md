@@ -61,7 +61,8 @@ The format of an option match pattern is as follows:
     option.Match()
           .Value()<optional guard>.Do(value => action on value)
           .Error()<optional guard>.Do(error => action on error)
-          .Else(option => action when no match)
+          [.Else(option => action when no match) |
+           .IgnoreElse()]
           .Exec()
 
 `Value()` can take an optional guard of two forms:
@@ -78,9 +79,9 @@ Multiple `Value()` expressions may be defined. Each is compared in turn again th
 
 Multiple `Error()` expressions may be defined. Each is compared in turn again the value (assume there is one) until a match is found. The action is then invoked and no further matching occurs.
 
-The `Else` action is used if no match was found. The `ValueOrError` itself is passed as a parameter to the associated action.
+The `Else` action is used if no match was found. The `ValueOrError` itself is passed as a parameter to the associated action. If no action is required when no match occurs, `IgnoreElse` can be used instead.
 
-**If no match is found, and no `Else()` defined, a `SuccincT.PatternMatchers.NoMatchException` will be thrown**
+**If no match is found, and no `Else()` or `IgnoreElse` is defined, a `SuccincT.PatternMatchers.NoMatchException` will be thrown**
 
 #### Match\<TResult\>() ####
 ````csharp

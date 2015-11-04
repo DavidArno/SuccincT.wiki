@@ -68,7 +68,8 @@ The format of an option match pattern is as follows:
     option.Match()
           .Case1()<optional guard>.Do(value => action on value)
           .Case2()<optional guard>.Do(value => action on value)
-          .Else(union => action on no match)
+          [.Else(union => action on no match) |
+           .IgnoreElse()]
           .Exec();
 
 `Case1()` and `Case2()` can take an optional guard of two forms:
@@ -78,9 +79,9 @@ The format of an option match pattern is as follows:
 
 Multiple `Case1()` and `Case2()` expressions may be defined. Each is compared in turn again that type's value (assuming there is one) until a match is found. The action is then invoked and no further matching occurs.
 
-The `Else` action is used if no match was found. The union itself is passed as a parameter to the associated action.
+The `Else` action is used if no match was found. The union itself is passed as a parameter to the associated action. If no action is required when no match occurs, `IgnoreElse` can be used instead.
 
-**If no match is found, and no `Else()` defined, a `SuccincT.PatternMatchers.NoMatchException` will be thrown**
+**If no match is found, and no `Else()` or `IgnoreElse` is defined, a `SuccincT.PatternMatchers.NoMatchException` will be thrown**
 
 
 #### Match\<TResult\>() ####

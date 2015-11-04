@@ -61,7 +61,8 @@ And the alternative is a match that invokes a void expression (ie, an `Action<{i
        .Where({item} => {boolean expression}).Do({item} => {action}
 	
     ElseExpression ==>
-        .Else({item} => {action})
+        .Else({item} => {action}) |
+        .IgnoreElse()
 
 To explain the above syntax:
 
@@ -113,7 +114,7 @@ public static void PrintYesOrNo(bool value)
          .Exec();
 }
 ``` 
-One further change can be made to the functional example. We are supplying a paraemter, `x`, which isn't then used. In this case, we can dispense with the lambda and just specify the return value:
+One further change can be made to the functional example. We are supplying a parameter, `x`, which isn't then used. In this case, we can dispense with the lambda and just specify the return value:
 ``` csharp
 public static string YesOrNoV2(bool value)
 {

@@ -61,7 +61,8 @@ And the alternative is a match that invokes a void expression (ie, an `Action<{i
        .Where({v1},{v2}... => {boolean expression}).Do({p1},{p2}... => {action}
 	
     ElseExpression ==>
-        .Else({p1},{p2}... => {action})
+        .Else({p1},{p2}... => {action}) |
+        .IgnoreElse()
 
 To explain the above syntax:
 

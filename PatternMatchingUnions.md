@@ -58,7 +58,8 @@ And the alternative is a match that invokes a void expression (ie, an `Action<{i
         .Where({item} => {boolean expression}).Do({value} => {action on value})
 	
     ElseExpression ==>
-        .Else({option} => {action on option})
+        .Else({option} => {action on option}) |
+        .IgnoreElse()
 
     CaseN ==> Case1|Case2|Case3|Case4
 
@@ -114,7 +115,7 @@ public static void PrintShape(Union<Rectangle, Circle> shape)
          .Exec();
 }
 ``` 
-`Else()` is invoked if there is no match from any specified `Case1()` or `Case2()` expressions respectively.
+`Else()` or `IgnoreElse()` is invoked if there is no match from any specified `Case1()` or `Case2()` expressions respectively.
 
 One further change can be made to the functional example. We are supplying a parameter, `x`, which isn't then used. In this case, we can dispense with the lambda and just specify the return value:
 

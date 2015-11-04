@@ -61,7 +61,8 @@ And the alternative is a match that invokes a void expression (ie, an `Action<{i
         .Where({item} => {boolean expression}).Do({value} => {action on value})
 	
     ElseExpression ==>
-        .Else({option} => {action on option})
+        .Else({option} => {action on option}) |
+        .IgnoreElse()
 
 To explain the above syntax:
 
@@ -112,7 +113,7 @@ public static void PrintOption(Option<int> data)
         .Exec();
 }
 ``` 
-`Else()` is invoked if there is no match from any specified `Some()` or `None()` expressions.
+`Else()` or `IgnoreElse()` is invoked if there is no match from any specified `Some()` or `None()` expressions.
 
 One further change can be made to the functional example. We are supplying a parameter, `x`, which isn't then used. In this case, we can dispense with the lambda and just specify the return value:
 
