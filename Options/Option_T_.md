@@ -24,7 +24,7 @@ a == a
 a == b
 a != c
 d == e
-b.Equals(c)
+a.Equals(b)
 d.Equals(e)
 ````
 
