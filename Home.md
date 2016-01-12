@@ -1,13 +1,12 @@
 ## Succinc\<T\> ##
 #### Discriminated unions, pattern matching and partial applications for C# ####
 ----------
-**Current release: v1.5.0**
+**Current release: v1.5.1**
 
 ### Release Notes ###
-**v1.5.0**
+**v1.5.1**
 
-1. Added new extension methods for `IEnumerable<T>`: `FirstOrNone`, `LastOrNone`, `SingleOrNone` and `ElementAtOrNone`. These are equivalent to the XxxOrDefault methods, except they return `Option<T>` with a value or, if no match, `None` rather than a default value. 
-2. Added an `IgnoreElse()` method, that does the same as `Else((params...) => { })`, for all Exec matchers. This can be used in situations where no action need be performed when there's no match. 
+This release [addresses a small bug](https://github.com/DavidArno/SuccincT/issues/4), whereby previously the exception message from accessing the wrong case in a `Union<T1,T2>`was misleading. 
 
 ----------
 

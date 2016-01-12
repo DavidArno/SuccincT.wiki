@@ -3,6 +3,11 @@
 ----------
 Details of previous releases of Succinc\<T\>:
 
+**v1.5.0**
+
+1. Added new extension methods for `IEnumerable<T>`: `FirstOrNone`, `LastOrNone`, `SingleOrNone` and `ElementAtOrNone`. These are equivalent to the XxxOrDefault methods, except they return `Option<T>` with a value or, if no match, `None` rather than a default value. 
+2. Added an `IgnoreElse()` method, that does the same as `Else((params...) => { })`, for all Exec matchers. This can be used in situations where no action need be performed when there's no match. 
+
 **v1.4.1**
 
 1. Changed Succinc\<T\> to be a portable class library (PCL). This then allows other PCL's to use Succinc\<T\>. It should have had no other effect.
