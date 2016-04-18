@@ -101,7 +101,7 @@ The other way of matching with unions is to use `CaseOf<some type>` in place of 
 The advantage of this approach is that code containing `CaseOf<string>` is immediately clearer than `Case3`. The disadvantage is that - due to limitations in the way C# handles generics - it isn't possible to differentiate method signatures just with generics; nor is it possible to constrain a generic type with an OR construct. Thus a match case of `CaseOf<TextReader>()` against the example union will compile just fine and throw an exception at runtime.
 
 ### CaseN Usage ###
-The following sections detail the basic usage, matching individual values and match order for `Case1` - `Case4`. [CaseOf\<type\> usage can be found here](PatternMatchingUnions#_____).
+The following sections detail the basic usage, matching individual values and match order for `Case1` - `Case4`. [CaseOf\<type\> usage can be found here](PatternMatchingUnions#caseoftype-usage).
 
 #### Basic Usage ####
 The most basic form is matching on which type a union contains:
@@ -205,7 +205,7 @@ Clearly in this situation, all negative odd integers will match both `Where` cla
 
 ----
 ### CaseOf\<type\> Usage ###
-The following sections detail the basic usage, matching individual values, match order and handling invalid types for `CaseOf<type>`. [CaseN usage can be found here](PatternMatchingUnions#CaseN-Usage).
+The following sections detail the basic usage, matching individual values, match order and handling invalid types for `CaseOf<type>`. [CaseN usage can be found here](PatternMatchingUnions##casen-usage).
 
 #### Basic Usage ####
 The most basic form is matching on which type a union contains:

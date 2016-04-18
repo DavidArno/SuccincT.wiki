@@ -6,7 +6,7 @@
 ### Release Notes ###
 **v1.6.0**
 
-This release [implements a new way of pattern matching unions](https://github.com/DavidArno/SuccincT/issues/4), using `CaseOf<type>`. Please see the [union pattern matching page for more details](https://github.com/DavidArno/SuccincT/wiki/PatternMatchingUnions).
+This release [implements a new way of pattern matching unions](https://github.com/DavidArno/SuccincT/issues/5), using `CaseOf<type>`. Please see the [union pattern matching page for more details](https://github.com/DavidArno/SuccincT/wiki/PatternMatchingUnions).
 
 ----------
 
