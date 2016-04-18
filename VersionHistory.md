@@ -3,6 +3,10 @@
 ----------
 Details of previous releases of Succinc\<T\>:
 
+**v1.5.1**
+
+This release [addresses a small bug](https://github.com/DavidArno/SuccincT/issues/4), whereby previously the exception message from accessing the wrong case in a `Union<T1,T2>`was misleading. 
+
 **v1.5.0**
 
 1. Added new extension methods for `IEnumerable<T>`: `FirstOrNone`, `LastOrNone`, `SingleOrNone` and `ElementAtOrNone`. These are equivalent to the XxxOrDefault methods, except they return `Option<T>` with a value or, if no match, `None` rather than a default value. 

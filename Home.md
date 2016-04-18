@@ -1,12 +1,12 @@
 ## Succinc\<T\> ##
 #### Discriminated unions, pattern matching and partial applications for C# ####
 ----------
-**Current release: v1.5.1**
+**Current release: v1.6.0**
 
 ### Release Notes ###
-**v1.5.1**
+**v1.6.0**
 
-This release [addresses a small bug](https://github.com/DavidArno/SuccincT/issues/4), whereby previously the exception message from accessing the wrong case in a `Union<T1,T2>`was misleading. 
+This release [implements a new way of pattern matching unions](https://github.com/DavidArno/SuccincT/issues/4), using `CaseOf<type>`. Please see the [union pattern matching page for more details](https://github.com/DavidArno/SuccincT/wiki/PatternMatchingUnions).
 
 ----------
 

@@ -66,8 +66,8 @@ d.Equals(e)
 The format of an option match pattern is as follows:
 
     option.Match()
-          .Case1()<optional guard>.Do(value => action on value)
-          .Case2()<optional guard>.Do(value => action on value)
+          .Case1()|CaseOf<T1>()<optional guard>.Do(value => action on value)
+          .Case2()|CaseOf<T2>()<optional guard>.Do(value => action on value)
           [.Else(union => action on no match) |
            .IgnoreElse()]
           .Exec();
@@ -77,12 +77,18 @@ The format of an option match pattern is as follows:
     .CaseN().Of(value1).Or(value2).Or(value3)...Do(value => action on value)
     .CaseN().Where(value => boolean expression).Do(value => action on value)
 
-Multiple `Case1()` and `Case2()` expressions may be defined. Each is compared in turn again that type's value (assuming there is one) until a match is found. The action is then invoked and no further matching occurs.
+`CaseOf<type>()` can likewise take those optional guards:
+
+    .CaseOf<type>().Of(value1).Or(value2).Or(value3)...Do(value => action on value)
+    .CaseOf<type>().Where(value => boolean expression).Do(value => action on value)
+
+Multiple `Case1()`, `Case2()` and `CaseOf<type>()` expressions may be defined. Each is compared in turn against that type's value (assuming there is one) until a match is found. The action is then invoked and no further matching occurs.
 
 The `Else` action is used if no match was found. The union itself is passed as a parameter to the associated action. If no action is required when no match occurs, `IgnoreElse` can be used instead.
 
 **If no match is found, and no `Else()` or `IgnoreElse` is defined, a `SuccincT.PatternMatchers.NoMatchException` will be thrown**
 
+**If `CaseOf<type>` is used, with `type` being different to both `T1` and `T2`, a `SuccincT.PatternMatchers.InvalidCaseOfTypeException` will be thrown** 
 
 #### Match\<TResult\>() ####
 ````csharp
@@ -93,8 +99,8 @@ The `Else` action is used if no match was found. The union itself is passed as a
 The format of an option match pattern is as follows:
 
     option.Match<T>()
-          .Case1()<optional guard>.Do(value => func resulting in a T)
-          .Case2()<optional guard>.Do(value => func resulting in a T)
+          .Case1()|CaseOf<T1>()<optional guard>.Do(value => func resulting in a T)
+          .Case2()|CaseOf<T2>()<optional guard>.Do(value => func resulting in a T)
           .Else(union => no match func resulting in a T)
           .Result()
 
@@ -103,11 +109,18 @@ The format of an option match pattern is as follows:
     .CaseN().Of(value1).Or(value2).Or(value3)...Do(value => func resulting in a T)
     .CaseN().Where(value => boolean expression).Do(value => func resulting in a T)
 
-Multiple `Case1()` and `Case2()` expressions may be defined. Each is compared in turn again that type's value (assume there is one) until a match is found. The function is then invoked and no further matching occurs.
+`CaseOf<type>()` can likewise take those optional guards:
+
+    .CaseOf<type>().Of(value1).Or(value2).Or(value3)...Do(value => func resulting in a T)
+    .CaseOf<type>().Where(value => boolean expression).Do(value => func resulting in a T)
+
+Multiple `Case1()`, `Case2()` and `CaseOf<type>()` expressions may be defined. Each is compared in turn again that type's value (assume there is one) until a match is found. The function is then invoked and no further matching occurs.
 
 The `Else` function is used if no match was found. The union itself is passed as a parameter to the associated function.
 
 **If no match is found, and no `Else()` defined, a `SuccincT.PatternMatchers.NoMatchException` will be thrown**
+
+**If `CaseOf<type>` is used, with `type` being different to both `T1` and `T2`, a `SuccincT.PatternMatchers.InvalidCaseOfTypeException` will be thrown** 
 
 For further details see the [pattern matching options guide](PatternMatchingUnions).
 
