@@ -205,7 +205,7 @@ Clearly in this situation, all negative odd integers will match both `Where` cla
 
 ----
 ### CaseOf\<type\> Usage ###
-The following sections detail the basic usage, matching individual values, match order and handling invalid types for `CaseOf<type>`. [CaseN usage can be found here](PatternMatchingUnions##casen-usage).
+The following sections detail the basic usage, matching individual values, match order and handling invalid types for `CaseOf<type>`. [CaseN usage can be found here](PatternMatchingUnions#casen-usage).
 
 #### Basic Usage ####
 The most basic form is matching on which type a union contains:
