@@ -9,52 +9,56 @@ LINQ provides a set of methods that either return the value of an element of a c
 
 Both cases are code smells: they are potential problems that the developer must guard against with defensive code: checking for null and testing the collection's size as well as requesting the element required.
 
-Succinc\<T\> provides alternatives to these methods by returning an `Option<T>`, thus if the element was found, then a value is returned; otherwise `None` is returned. This addresses both of the above smells.
+Succinc\<T\> provides alternatives to these methods by returning an `Option<T>`. If the element was found, then a value is returned; otherwise `None` is returned. This addresses both of the above smells.
 
 (For more details on interacting with the returned option, see the [`Option<T>`](Option_T_) page)
 
 The extension methods supplied by Succinc\<T\> are:
 
-- `ElementAtOrNone`
-- `FirstOrNone`
-- `LastOrNone`
-- `SingleOrNone`
+- `TryElementAt`
+- `TryFirst`
+- `TryLast`
+- `TrySingle`
 
-### ElementAtOrNone ###
+### `TryElementAt` ###
+** Note, prior to v2.0.0, this was called `ElementAtOrNone`. **
+
 ````csharp
-    public Option<T> IEnumerable<T>.ElementAtOrNone(int index)
+    public Option<T> IEnumerable<T>.TryElementAt(int index)
 ````
 If the element at location `index` exists, `Some<T>` will be returned, containing the value at that location. If the collection is smaller than that required to access the element at location `index`, then `None` is returned.
 
-### FirstOrNone ####
-Two versions of `FirstOrNone` are supported:
+### `TryFirst` ####
+** Note, prior to v2.0.0, this was called `ElementAtOrNone`. **
+
+Two versions of `TryFirst` are supported:
 ````csharp
-    public Option<T> IEnumerable<T>.FirstOrNone()
+    public Option<T> IEnumerable<T>.TryFirst()
 ````
 If the collection contains one or more elements, the value at index 0 is returned via `Some<T>`. Otherwise, `None` is returned.
 
 ````csharp
-    public Option<T> IEnumerable<T>.FirstOrNone(Func<T, bool> predicate)
+    public Option<T> IEnumerable<T>.TryFirst(Func<T, bool> predicate)
 ````
 For each element of the collection, `predicate` is invoked with the value of that element. If the predicate returns `true`, the enumeration of the collection stops and that value is returned via `Some<T>`. If the end of the collection is reached with no match, then `None` is returned.
 
-### LastOrNone ####
-Two versions of `LastOrNone` are supported:
+### TryLast ####
+** Note, prior to v2.0.0, this was called `LastOrNone`. **
+
+Two versions of `TryLast` are supported:
 ````csharp
-    public Option<T> IEnumerable<T>.LastOrNone()
+    public Option<T> IEnumerable<T>.TryLast()
 ````
 If the collection contains one or more elements, the value at the last index of the collection is returned via `Some<T>`. Otherwise, `None` is returned.
 
 ````csharp
-    public Option<T> IEnumerable<T>.LastOrNone(Func<T, bool> predicate)
+    public Option<T> IEnumerable<T>.TryLast(Func<T, bool> predicate)
 ````
 For every element of the collection, `predicate` is invoked with the value of that element. If the predicate returns `true`, that value is remembered (overriding any previous match) and the enumeration of the collection continues. If one or more matches occurred, the last remembered value is returned via `Some<T>`. If the end of the collection is reached with no match, then `None` is returned.
 
-### SingleOrNone ####
+### TrySingle ####
+** Note, prior to v2.0.0, this was called `SingleOrNone`. **
 ````csharp
-    public Option<T> IEnumerable<T>.SingleOrNone(Func<T, bool> predicate)
+    public Option<T> IEnumerable<T>.TrySingle(Func<T, bool> predicate)
 ````
 For each element of the collection, `predicate` is invoked with the value of that element. When the predicate first returns `true`, the value is remembered and the enumeration of the collection continues. If another predicate invocation then returns `true`, more than one match has occurred, so `None` is returned (there is no single element that matches the condition). If the end of the collection is reached with just one match, that value is returned via `Some<T>`. If no match occurred, then `None` is returned.
-
-
-

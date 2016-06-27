@@ -6,5 +6,5 @@ Singleton value class that encapsulates the None literal used by various Succinc
 
 ----------
 
-**None.Value**
+**None.none**
 The sole implemented value of `None`. If used with the [`Option<T>`](Option_T_) type, this value need never be explicitly accessed. However, it is exposed for third-party use, should the need arise.
