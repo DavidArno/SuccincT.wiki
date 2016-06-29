@@ -13,6 +13,7 @@ This release includes:
 * A new `Unit` type and associated methods for converting `Action<T..>` delegates to `Func<T...,Unit>` ones,
 * New `Lambda`, `Transform`, `Func` and `Action` methods to simplify the declaration and typing of lambdas.
 * A new `Maybe` type, which is a `struct` version of `Option`. This type is largely interchangable with `Option` and is provided for those that (a) prefer the semantics associated with "maybe" versus "option" and (b) those that prefer the idea of such a type being a `struct` (and those not able to be `null`.
+
 ----------
 
 [Release notes for previous versions](VersionHistory)
