@@ -3,6 +3,16 @@
 ----------
 Details of previous releases of Succinc\<T\>:
 
+**v2.0.0**
+
+Please be warned that this release [includes a number of breaking changes. Please consult the documentation before installing](https://github.com/DavidArno/SuccincT/issues/6). 
+
+This release includes:
+* A completely rewritten implementation of pattern matching (keeping the same semantics, so this shouldn't break and existing uses),
+* A new `Unit` type and associated methods for converting `Action<T..>` delegates to `Func<T...,Unit>` ones,
+* New `Lambda`, `Transform`, `Func` and `Action` methods to simplify the declaration and typing of lambdas.
+* A new `Maybe` type, which is a `struct` version of `Option`. This type is largely interchangable with `Option` and is provided for those that (a) prefer the semantics associated with "maybe" versus "option" and (b) those that prefer the idea of such a type being a `struct` (and those not able to be `null`.
+
 **v1.6.0**
 This release [implements a new way of pattern matching unions](https://github.com/DavidArno/SuccincT/issues/5), using `CaseOf<type>`. Please see the [union pattern matching page for more details](https://github.com/DavidArno/SuccincT/wiki/PatternMatchingUnions).
 
