@@ -14,7 +14,7 @@ Instances of `Union<T1, T2>` are either created via the overloaded constructor o
     public Union(T1 value)
 ````
 ````csharp
-    public public Union(T2 value)
+    public Union(T2 value)
 ````
 
 Using constructors,union instances are created just like any other class:
