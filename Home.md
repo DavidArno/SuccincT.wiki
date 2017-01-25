@@ -21,6 +21,7 @@ This release includes:
 	* `ValueOrError`
 	* `Unit`
 * Previously, the Succinc\<T\> nuget package was incorrectly using the .NET Core version of the dll for framework projects, which could cause runtime failures as it tried to link to v4.1 of `System.Runtime`. Experiments with .NET Core suggest it didn't work reliably with that technology either. So with v2.2, support for .NET Core has been temporarily dropped while I work out how to properly support it.
+
 ----------
 
 [Release notes for previous versions](VersionHistory)
