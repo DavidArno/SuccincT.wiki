@@ -8,14 +8,14 @@ The Succinc\<T\> types are serialized via their own custom `JsonConverter` and `
 
 ### Using a single type `JsonConverter`
 If you, for example, only need to convert `Union<T1,T2>` to JSON and back, you can provide that `JsonConverter` to the `SerializeObject` and `DeserializeObject` methods:
-````cs
+```csharp
 var settings = new JsonSerializerSettings();
 settings.Converters.Add(new UnionOf2Converter());
 
 var union = new Union<List<int>, string>(new List<int> { 1, 2 });
 var json = SerializeObject(union, settings);
 var newUnion = DeserializeObject<Union<List<int>, string>>(json, settings);
-````
+```
 A new `JsonSerializerSettings` is created, specifying the `UnionOf2Converter`. This `JsonSerializerSettings` object is then passed as a parameter to `SerializeObject` and `DeserializeObject`.
 
 The mapping of types to converters is as follows:
@@ -56,7 +56,7 @@ The mapping of types to converters is as follows:
 
 ### Using `SuccinctContractResolver` ###
 If you are using more than one Succinc\<T\> type, having to specify the converter each time is not ideal. To assist with this, SuccincT.Json also includes a `ContractResolver`, that knows about all of the converters. Again, this is supplied to the `SerializeObject` and `DeserializeObject` methods via the settings parameter:
-````cs
+```csharp
 class TestCollection
 {
     public Option<int> Value1 { get; set; }
@@ -78,11 +78,11 @@ var value = new TestCollection
 };
 var json = SerializeObject(value, settings);
 var newValue = DeserializeObject<TestCollection>(json, settings);
-````
+```
 
 ### Using `DefaultSettings`
 JSON.Net supports defining settings just once at the start of an application by providing `JsonConvert.DefaultSettings` with a `Func<JsonSerializerSettings>` delegate. You can use this property to supply JSON.Net with the required `ContractResolver` or `JsonConverter` just once and then the settings parameter is no longer needed:
-````cs
+```csharp
 JsonConvert.DefaultSettings = () => new JsonSerializerSettings
 {
     ContractResolver = SuccinctContractResolver.Instance
@@ -107,4 +107,4 @@ var value = new TestCollection
 };
 var json = SerializeObject(value);
 var newValue = DeserializeObject<TestCollection>(json);
-````
+```
