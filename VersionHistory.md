@@ -2,6 +2,12 @@
 #### Version history ###
 ----------
 Details of previous releases of Succinc\<T\>:
+**v2.1.0**
+This release includes:
+* "cons" support for `IEnumerable<T>`. This allows items to be added to the head of an enumeration and for enumerations to be split into the head item and the "tail" enumeration.
+* `Cycle()` methods that can endlessly repeat an enumeration without repeatedly enumerating it.
+* A new experimental feature of forward piping parameters into method calls.
+* Support for .NET Core.
 
 **v2.0.0**
 
