@@ -8,7 +8,7 @@
 * [Partial function applications](PartialFunctionApplications)
 * [Pattern matching](PatternMatching)
 * [Typed lambdas](TypedLambdas)
-* [JSON Serialization](/JsonSerialization)
+* [JSON Serialization](JsonSerialization)
 
 * [`Maybe<T>`](Maybe_T_)
 * [`None`](None)
