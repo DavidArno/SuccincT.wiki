@@ -1,17 +1,21 @@
 ## Maybe\<T\> ##
 
-**`SuccincT.Optionss.Maybe<T>`**
+**`SuccincT.Options.Maybe<T>`**
 
 The `Maybe<T>` type is a `struct` version of [`Option<T>`](Option_T_). It is implemented as an almost one-for-one alternative to the latter type for situations where:
 1. The developer is more comfortable with the semantics of "maybes" over "options".
 2. The use of a `struct` is preferred over the use of a `class` type, eg to avoid problems with `null`.
 
-Like `Option<T>`, `Maybe<T>` provides an optional value of type T. The concept of a *maybe* has its roots in Haskel, but follows the F# convention here by either containing a T value, or [`None`](None) (rather than *Nothing*).
+Like `Option<T>`, `Maybe<T>` provides an optional value of type T. The concept of a *maybe* has its roots in Haskel, but follows the F# convention here by either containing a T value, or [`none`](None) (rather than *Nothing*).
 
 ----------
-
 ### Construction ###
-Instances of `Maybe<T>` cannot be created directly. Instead use the two static methods `Maybe<T>.None()` and `Maybe<T>.Some(T value)`.
+Instances of `Maybe<T>` cannot be created directly. Instead they can be created via one of two means:
+1. Use the two static methods `Maybe<T>.None()` and `Maybe<T>.Some(T value)` to create a `none` or some value, respectively.
+2. A value of `T` can be directly used to create a "some value" maybe, eg:
+```cs
+Maybe<int> o = 1;
+```
 
 ### Casting between `Option<T>` and `Maybe<T>` ###
 Both types implement the implicit cast operator to allow casting between the two, to simplify using `Maybe<T>` with the [`Option<T>` parsers](OptionParsers) and the [`Option<T>` IEnumerable extensions](IEnumerableExtensions). The following code shows some examples of how methods that return an `Option<T>` can be assigned to a `Maybe<T>`:
@@ -124,3 +128,5 @@ True if the option has a value; else false.
 
 If `HasValue` is true, this will return the value held by the option. Otherwise an `InvalidOperationException` will be thrown.
 
+### Extensions ###
+As `Option<T>` and `Maybe<T>` can be converted from one to the other, the extension methods provided for, and or using, `Option<T>` can be used with `Maybe<T>` too. [Please see the `Option<T>` page for more details](Option_T_).

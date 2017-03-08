@@ -21,16 +21,12 @@ The extension methods supplied by Succinc\<T\> are:
 - `TrySingle`
 
 ### `TryElementAt` ###
-** Note, prior to v2.0.0, this was called `ElementAtOrNone`. **
-
 ````csharp
     public Option<T> IEnumerable<T>.TryElementAt(int index)
 ````
 If the element at location `index` exists, `Some<T>` will be returned, containing the value at that location. If the collection is smaller than that required to access the element at location `index`, then `None` is returned.
 
 ### `TryFirst` ####
-** Note, prior to v2.0.0, this was called `ElementAtOrNone`. **
-
 Two versions of `TryFirst` are supported:
 ````csharp
     public Option<T> IEnumerable<T>.TryFirst()
@@ -43,8 +39,6 @@ If the collection contains one or more elements, the value at index 0 is returne
 For each element of the collection, `predicate` is invoked with the value of that element. If the predicate returns `true`, the enumeration of the collection stops and that value is returned via `Some<T>`. If the end of the collection is reached with no match, then `None` is returned.
 
 ### TryLast ####
-** Note, prior to v2.0.0, this was called `LastOrNone`. **
-
 Two versions of `TryLast` are supported:
 ````csharp
     public Option<T> IEnumerable<T>.TryLast()
@@ -57,7 +51,6 @@ If the collection contains one or more elements, the value at the last index of 
 For every element of the collection, `predicate` is invoked with the value of that element. If the predicate returns `true`, that value is remembered (overriding any previous match) and the enumeration of the collection continues. If one or more matches occurred, the last remembered value is returned via `Some<T>`. If the end of the collection is reached with no match, then `None` is returned.
 
 ### TrySingle ####
-** Note, prior to v2.0.0, this was called `SingleOrNone`. **
 ````csharp
     public Option<T> IEnumerable<T>.TrySingle(Func<T, bool> predicate)
 ````

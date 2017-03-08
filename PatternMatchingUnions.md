@@ -8,8 +8,8 @@ This pattern matching guide is split into the following sections:
 - [Pattern matching on options](PatternMatchingOptions)
 - [Pattern matching on `ValueOrError`](PatternMatchingValueOrError)
 - [Pattern matching on tuples](PatternMatchingTuples)
-- [Pattern matching on `ITupleMatchable`](PatternMatchingITupleMatchable)
-- [Pattern matching on all other types](PatternMatchingOtherTypes)
+- [Type-based pattern matching for all other types](PatternMatchingOtherTypesByType)
+- [Value-based pattern matching on all other types](PatternMatchingOtherTypes)
 
 A union can contain precisely one of a set of different data types. Pattern matching on unions therefore consists of matching value of those various types, via `Case1()` through `Case4()`.
 

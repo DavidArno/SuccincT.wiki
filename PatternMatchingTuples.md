@@ -8,8 +8,8 @@ This pattern matching guide is split into the following sections:
 - [Pattern matching on options](PatternMatchingOptions)
 - [Pattern matching on `ValueOrError`](PatternMatchingValueOrError)
 - Pattern matching on tuples - Covered here.
-- [Pattern matching on `ITupleMatchable`](PatternMatchingITupleMatchable)
-- [Pattern matching on all other types](PatternMatchingOtherTypes)
+- [Type-based pattern matching for all other types](PatternMatchingOtherTypesByType)
+- [Value-based pattern matching on all other types](PatternMatchingOtherTypes)
 
 Pattern matching on tuples is achieved via a set of extension methods, `Match<T1>()` through `Match<T1,T2,T3,T4>()` that are associated with `Tuple<T1>` through `Tuple<T1,T2,T3,T4>` respectively.  Each then starts a fluent chain of functions that describe an action-based pattern matching expression. In other words, the method or lambda of type `void A(Tuple<...> valueMatched)` associated with the matching pattern is executed.
 
@@ -67,7 +67,7 @@ And the alternative is a match that invokes a void expression (ie, an `Action<{i
 To explain the above syntax:
 
 - `{}` denotes a non-literal, eg `{void expression}` could be the empty expression, `{}`, or something like `Console.WriteLine("hello")`.
-- `{v1},{v2}...` 
+- `{v1},{v2}...` Specifies the two - four parameters to match (according to the number of items in the tuple). Note that the wildcard `__` or `any` can be used for any parameter to match any value for that parameter.
 - Items in `[]` are optional.
 - `|` is `or`, ie `[x|y]` reads as "an optional x or y". 
 - `...` after `[x]` means 0 or more occurrences of x.
@@ -175,3 +175,22 @@ public static string BlackOrColors(Tuple<int, int, int> rgb)
 ```
 Clearly in this situation, if `r` and `g` and `b` are all 0, all four `Where` clauses could be matched. The matching stops as soon as a pattern is matched though, so the result would be `Black` in a completely deterministic way.
 
+### Wildcards ###
+Sometimes, we want to match tuples via a "for this value on Item1, and any value for Item2" pattern. For example, consider the following function:
+``` csharp
+public static bool IsFemale(Tuple<Animal, Gender> details) =>
+    details.Match().To<bool>()
+           .Where(a, g => g == Gender.Female).Do(true)
+           .Else(false)
+           .Result();
+```
+We have used a `Where`, but that can be avoided using a wildcard. A wildcard is represented by the `Any` type and its two (identical) values: `any` and `__`. Both are supplied as the preferred value (`_`) cannot be used as it has special meaning in C# 7 (as a discard) and introducing an `Any._` value destroys the ability to use discards. So `__` is offered instead, and - for those that find `__` ugly, the alternative, `any`, is also offered.
+
+Using a wildcard, we can change the above function to:
+``` csharp
+public static bool IsFemale(Tuple<Animal, Gender> details) =>
+    details.Match().To<bool>()
+           .With(__, Gender.Female).Do(true)
+           .Else(false)
+           .Result();
+```

@@ -4,10 +4,12 @@
 #### Introduction ####
 This pattern matching guide is split into the following sections:
 
-- [Pattern matching on `Union<T1, T2>`, `Union<T1, T2, T3>` and `Union<T1, T2, T3, T4>`](PatternMatchingUnions).
-- [Pattern matching on `Option<T>`](PatternMatchingOptions)
-- **Pattern matching on `ValueOrError` - Covered here**.
-- [Pattern matching on all other types](PatternMatchingOtherTypes)
+- [Pattern matching on discriminated unions](PatternMatchingUnions).
+- [Pattern matching on options](PatternMatchingOptions)
+- Pattern matching on `ValueOrError` - Covered here.
+- [Pattern matching on tuples](PatternMatchingTuples)
+- [Type-based pattern matching for all other types](PatternMatchingOtherTypesByType)
+- [Value-based pattern matching on all other types](PatternMatchingOtherTypes)
 
 A `ValueOrError` can contain some value string, or some error string. Pattern matching on a `ValueOrError` instance therefore consists of matching values, via `Value()` and matching errors, via `Error()`.
 

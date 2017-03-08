@@ -1,5 +1,5 @@
 ## Pattern Matching ##
-#### Succinc\<T\> pattern matching guide: Other types ####
+#### Succinc\<T\> pattern matching guide: Other types, by value ####
 ----------
 #### Introduction ####
 This pattern matching guide is split into the following sections:
@@ -8,12 +8,12 @@ This pattern matching guide is split into the following sections:
 - [Pattern matching on options](PatternMatchingOptions)
 - [Pattern matching on `ValueOrError`](PatternMatchingValueOrError)
 - [Pattern matching on tuples](PatternMatchingTuples)
-- [Pattern matching on `ITupleMatchable`](PatternMatchingITupleMatchable)
-- Pattern matching on all other types - Covered here.
+- [Type-based pattern matching for all other types](PatternMatchingOtherTypesByType)
+- Value-based pattern matching on all other types - Covered here.
 
-Pattern matching on general types is achieved via a single extension method, `Match()`. This then starts a fluent chain of functions that describe an action-based pattern matching expression. In other words, the method or lambda of type `void A(T valueMatched)` associated with the matching pattern is executed.
+Value-based pattern matching on general types is achieved via a single extension method, `Match()`. This then starts a fluent chain of functions that describe an action-based pattern matching expression. In other words, the method or lambda of type `void F(T valueMatched)`, or `T -> void` in functional parlance, associated with the matching pattern is executed.
 
-Obviously the reasons behind pattern matching is to supply a more functional style to the code. As such, it is common to want to return a value from the match. This is achieved by chaining the functions after `Match().To<ResultType>()`. The reason for using `To<T>()` rather than just providing a second `Match` variant, that returns `T` is due to the way C# handles generics and methods. The rule is simple: either all type parameters can be inferred and so none need be specified, or all type parameters must be specified. As such, the following style would have to be used when, in this case, matching on an `int` and returning a `string`:
+Obviously the reasons behind pattern matching is to supply a more functional style to the code. As such, it is common to want to return a value from the match. This is achieved by chaining the functions after specifying `Match().To<ResultType>()`. The reason for using `To<T>()` rather than just providing a second `Match` variant, that returns `T` is due to the way C# handles generics and methods. The rule is simple: either all type parameters can be inferred and so none need be specified, or all type parameters must be specified. As such, the following style would have to be used when, in this case, matching on an `int` and returning a `string`:
 
 ````csharp
 var result = 100.Match<int, string>()...
@@ -73,7 +73,7 @@ To explain the above syntax:
 - `==>` is a sub-rule, which defines the expression on the left of this symbol.
 
 ### Basic Usage ###
-The most basic form that can be used can be demonstrated with a `boolean`, as shown in the code examples below:
+The most basic form that can be used can be demonstrated with a `bool`, as shown in the code examples below:
 
 ``` csharp
 public static string YesOrNo(bool value)

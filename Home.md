@@ -1,27 +1,23 @@
 ## Succinc\<T\> ##
 #### Discriminated unions, pattern matching and partial applications for C# ####
 ----------
-**Current release: v2.2.0**
+**Current release: v2.3.0**
 
 ### Release Notes ###
-The current release of Succinc\<T\> is 2.2.0, which is available as a [nuget package that supports .NET 4+, Windows 8+ appstore apps](https://www.nuget.org/packages/SuccincT/). 
+The current release of Succinc\<T\> is 2.3.0, which is available as a [nuget package that supports .NET 4+ and Windows 8+ appstore apps](https://www.nuget.org/packages/SuccincT/). 
 
-This release also includes SuccincT.Json, which is available as a separate [nuget package that supports .NET 4+ and Windows 8+ appstore apps](https://www.nuget.org/packages/SuccincT.Json/). SuccincT.Json is dependent on Succinc\<T\>, so will pull that package in as part of the install. Also, please note that this nuget package is also dependent on the Newtonsoft.JSON v4.0.30319 nuget package.
+This release also includes SuccincT.Json v2.3.0, which is available as a separate [nuget package that supports .NET 4+ and Windows 8+ appstore apps](https://www.nuget.org/packages/SuccincT.Json/). SuccincT.Json is dependent on Succinc\<T\>, so will pull that package in as part of the install. Also, please note that this nuget package is also dependent on the Newtonsoft.JSON v4.0.30319 nuget package.
 
-**WARNING**: Support for .NET Core has been temporarily dropped with this release. See below for details.
+Support for .NET Core is still temporarily dropped with this release. Hopefully, this will return with v3.0.0, which will add C# 7 support too.
 
 This release includes:
-* SuccincT.Json - Provides support for serializing the following Succinc\<T\> data types using JSON.Net:
-	* `Maybe<T>`
-	* `None`
-	* `Option<T>`
-	* `Union<T1,T2>`
-	* `Union<T1,T2,T3>`
-	* `Union<T1,T2,T3,T4>`
-	* `ValueOrError`
-	* `Unit`
-* Previously, the Succinc\<T\> nuget package was incorrectly using the .NET Core version of the dll for framework projects, which could cause runtime failures as it tried to link to v4.1 of `System.Runtime`. Experiments with .NET Core suggest it didn't work reliably with that technology either. So with v2.2, support for .NET Core has been temporarily dropped while I work out how to properly support it.
-
+* Significant contributions from [@megafinz](https://github.com/megafinz):
+ * `TryGetValue` is now supported for all `IDictionary<,>` implementations, not just `Dictionary<,>`
+ * `Option<T>.None` optimization: `none` for each `T` is now cached, so only one instance need be created.
+ * `ToOption`, `TryCast`, `AsNullable`, `Map`, `Or`, `Flattern` and `Choose` extensions to `Option<T>`
+* `CaseOf<T>` support for arbitrary types
+* New `Success<T>` and `Either<T1,T2>` types
+* Tuple pattern matching now supports wildcards for items in the tuple
 ----------
 
 [Release notes for previous versions](VersionHistory)
@@ -30,11 +26,17 @@ This release includes:
 
 ### Features ###
 #### Discriminated Unions ####
-Succinc\<T\> provides a set of union types ([`Union<T1, T2>`](UnionT1T2), [`Union<T1, T2, T3>`](UnionT1T2T3) and [`Union<T1, T2, T3, T4>`](UnionT1T2T3T4))  where an instance will hold exactly one value of one of the specified types. In addition, it provides the likes of [`Option<T>`](Option_T_) and [`Maybe<T>`](Maybe_T_) that can have the value `Some<T>` or [`None`](None).
+Succinc\<T\> provides a set of union types ([`Union<T1, T2>`](UnionT1T2), [`Union<T1, T2, T3>`](UnionT1T2T3) and [`Union<T1, T2, T3, T4>`](UnionT1T2T3T4))  where an instance will hold exactly one value of one of the specified types. In addition, the following more specific union types are provided, built-in to Succinc\<T\>:
+
+* [`Option<T>`](Option_T_) (class) and [`Maybe<T>`](Maybe_T_) (struct) that can have the value `Some<T>` or [`none`](None).
+* [`Success<T>`](Success_T_) that are either a "success" (effectively `true`) or an error value of `T`.
+* [`Either<TLeft,TRight>`](Either) that provides left/right union support.
 
 Succinc\<T\> uses [`Option<T>`](Option_T_) to provide replacements for the .NET basic types' `TryParse()` methods and `Enum.Parse()`. In all cases, these are extension methods to `string` and they return `Some<T>` on a successful parse and [`None`](None) when the string is not a valid value for that type. No more `out` parameters! See the [Option Parsers guide](OptionParsers) for more details.
 
-Further Succinc\<T\> uses [`Option<T>`](Option_T_) to [provide replacements for the XxxxOrDefault LINQ extension methods on `IEnumerable<T>`](IEnumerableExtensions). In all cases, these new extension methods, eg `TryFirst<T>()` return an option with a value if a match occurred, or `None` if not.
+In addition, Succinc\<T\> uses [`Option<T>`](Option_T_) to [provide replacements for the XxxxOrDefault LINQ extension methods on `IEnumerable<T>`](IEnumerableExtensions), as well as [a replacement for `IDictionary<,>.TryGetValue`](IDictionaryExtensions). In all cases, these new extension methods, eg `TryFirst<T>()` return an option with a value if a match occurred, or `none` if not.
+
+Finally, Succinc\<T\> provides extension methods on general types, for handling `null` and casting. See [Null and casting extensions for general types, using `Option<T>`](GeneralTypesExtensions) for details.
 
 #### Pattern Matching ####
 Succinc\<T\> can pattern match values, tuples, unions etc in a way similar to F#'s pattern matching features. It uses a fluent (method chaining) syntax to achieve this. Some examples of its abilities:
@@ -153,16 +155,19 @@ var result = value.Into(f1).Into(f2).Into(f3).Into(f4);
 For more details, see the [Forward Pipe Operator page](PipeOperators).
 
 ### Serialization ###
-This release sees the introduction of of JSON.Net serialization support for Succinc\<T\>. Using the Succinc\<T\> serializers, all types can now be correctly serialized/deserialized to JSON.
+Succinc\<T\> provides JSON.Net serialization support for its types. Using the Succinc\<T\> serializers, all types can now be correctly serialized/deserialized to JSON.
 
 For details, see the [Serializing to JSON](JsonSerialization) page.
 
 ### Types ###
 The following types are defined by Succinc\<T\>.
 
-- [ `Maybe<T>`](Maybe_T_)
+- [`Any`](Any)
+- [`Either<TLeft,TRight>`](Either)
+- [`Maybe<T>`](Maybe_T_)
 - [`None`](None)
-- [ Option<T>`](Option_T_)
+- [`Option<T>`](Option_T_)
+- [`Success<T>`](Success_T_)
 - [`Union<T1,T2>`](UnionT1T2)
 - [`Union<T1,T2,T3>`](UnionT1T2T3)
 - [`Union<T1,T2,T3,T4>`](UnionT1T2T3T4)

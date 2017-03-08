@@ -2,12 +2,18 @@
 
 **SuccincT.Options.Option&lt;T&gt;**
 
-Provides an optional value of type T. Modelled on F# options. Either contains a T value, or [`None`](None).
+Provides an optional value of type `T`. Modelled on F# options. Either contains a `T` value, or [`none`](None).
 
 ----------
 
 ### Construction ###
-Instances of `Option<T>` cannot be created directly. Instead use the two static methods `Option<T>.None()` and `Option<T>.Some(T value)`.
+Instances of `Option<T>` cannot be created directly. Instead they can be created via one of two means:
+1. Use the two static methods `Option<T>.None()` and `Option<T>.Some(T value)` to create a `none` or some value, respectively.
+2. A value of `T` can be directly used to create a "some value" option, eg:
+```cs
+Option<int> o = 1;
+```
+creates `o` as an option containing the value, `1`.
 
 ### Equality ###
 Whilst `Option<T>` is a class, not a struct, it overrides both `Equals` and the `==` & `!=` operator pair to provide value-based equality, as demonstrated by the following code:
@@ -92,14 +98,60 @@ For further details see the [pattern matching options guide](PatternMatchingOpti
 As an alternative to using an option in a functional style, its value can be directly accessed by more traditional, imperative style C# code. Two read-only properties are provided for this purpose:
 
 #### HasValue ####
-
-    public bool HasValue { get; }
-
+```cs
+public bool HasValue { get; }
+```
 True if the option has a value; else false.
 
 #### Value ####
-
-    public T Value { get; }**
-
+```cs
+public T Value { get; }
+```
 If `HasValue` is true, this will return the value held by the option. Otherwise an `InvalidOperationException` will be thrown.
 
+### Extensions ###
+`Option<T>` provides a number of extension methods for manipulating the value, if present.
+
+#### `Choose<T>` ####
+```cs
+public static IEnumerable<T> Choose<T>(this IEnumerable<Option<T>> options)
+```
+Returns a new enumeration of options containing just those with a value. Equivalent to executing:
+```cs
+from option in options where option.HasValue select option;
+```
+
+#### `Flattern<T>` #####
+```cs
+public static Option<T> Flatten<T>(this Option<Option<T>> option)
+```
+"Flatterns" (or de-nests) an option of option of `T`.
+
+For an `Option<Option<T>>` with `none`, an `Option<T>` with `none` is returned.
+
+For an `Option<Option<T>>` with a value, an `Option<T>` with that same value is returned.
+
+#### `Map<TInput, TOutput>()` ####
+```cs
+public static Option<TOutput> Map<TInput, TOutput>(this Option<TInput> input,
+                                                   Func<TInput, TOutput> f)
+```
+Maps the input option to an output option, via the supplied function.
+
+For an `Option<TInput>` with `none`, an `Option<TOutput>` with `none` is returned.
+
+For an `Option<TInput>` with a value, an `Option<TOutput>` with the result of applying `f(input.Value)` to that value, is returned.
+
+#### `Or<T>`() ####
+```cs
+public static Option<T> Or<T>(this Option<T> option, Option<T> anotherOption)
+```
+Returns `option` if it has a value, otherwise `anotherOption` is returned.
+
+```cs
+public static Option<T> Or<T>(this Option<T> option, 
+                              Func<Option<T>> lazyAnotherOption)
+```
+Returns `option` if it has a value, otherwise `lazyAnotherOption()` is called, and the result of that function is returned.
+
+Finally, a number of extension methods for `IEnumerable<T>`, `IDictionary<T>` and for handling casting and `null` in general types are provided. See [Extension methods for existing types, which use `Option<T>`](ExtensionMethodsUsingOption) for details.
