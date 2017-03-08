@@ -2,6 +2,7 @@
 -----
 * [Home page](Home)
 * [Version history](VersionHistory)
+
 -----
 * [`Action`/`Func` conversions](ActionFuncConversions)
 * [`Cycle` methods](Cycle)
@@ -14,8 +15,10 @@
 * [Pattern matching](PatternMatching)
 * [Pipe Operators](PipeOperators)
 * [Typed lambdas](TypedLambdas)
+
 -----
 * [JSON Serialization](JsonSerialization)
+
 -----
 - [`Any`](Any)
 - [`Either<TLeft,TRight>`](Either)
@@ -28,4 +31,5 @@
 - [`Union<T1,T2,T3,T4>`](UnionT1T2T3T4)
 - [`Unit`](Unit)
 - [`ValueOrError`](ValueOrError)
+
 -----
