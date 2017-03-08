@@ -2,6 +2,19 @@
 #### Version history ###
 ----------
 Details of previous releases of Succinc\<T\>:
+**v2.2.0**
+This release includes:
+* SuccincT.Json - Provides support for serializing the following Succinc<T> data types using JSON.Net:
+    Maybe<T>
+    None
+    Option<T>
+    Union<T1,T2>
+    Union<T1,T2,T3>
+    Union<T1,T2,T3,T4>
+    ValueOrError
+    Unit
+* Previously, the Succinc<T> nuget package was incorrectly using the .NET Core version of the dll for framework projects, which could cause runtime failures as it tried to link to v4.1 of System.Runtime. Experiments with .NET Core suggest it didn't work reliably with that technology either. So with v2.2, support for .NET Core has been temporarily dropped while I work out how to properly support it.
+
 **v2.1.0**
 This release includes:
 * "cons" support for `IEnumerable<T>`. This allows items to be added to the head of an enumeration and for enumerations to be split into the head item and the "tail" enumeration.
