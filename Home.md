@@ -14,7 +14,7 @@ This release includes:
 * Significant contributions from [@megafinz](https://github.com/megafinz):
  * `TryGetValue` is now supported for all `IDictionary<,>` implementations, not just `Dictionary<,>`
  * `Option<T>.None` optimization: `none` for each `T` is now cached, so only one instance need be created.
- * `ToOption`, `TryCast`, `AsNullable`, `Map`, `Or`, `Flattern` and `Choose` extensions to `Option<T>`
+ * `ToOption`, `TryCast`, `AsNullable`, `Map`, `Or`, `Flatten` and `Choose` extensions to `Option<T>`
 * `CaseOf<T>` support for arbitrary types
 * New `Success<T>` and `Either<T1,T2>` types
 * Tuple pattern matching now supports wildcards for items in the tuple
