@@ -11,7 +11,7 @@ This pattern matching guide is split into the following sections:
 - [Type-based pattern matching for all other types](PatternMatchingOtherTypesByType)
 - [Value-based pattern matching on all other types](PatternMatchingOtherTypes)
 
-Pattern matching on tuples is achieved via a set of extension methods, `Match<T1>()` through `Match<T1,T2,T3,T4>()` that are associated with `Tuple<T1>` through `Tuple<T1,T2,T3,T4>` respectively.  Each then starts a fluent chain of functions that describe an action-based pattern matching expression. In other words, the method or lambda of type `void A(Tuple<...> valueMatched)` associated with the matching pattern is executed.
+Pattern matching on tuples is achieved via a set of extension methods, `Match<T1>()` through `Match<T1,T2,T3,T4>()` that are associated with `Tuple<T1>` through `Tuple<T1,T2,T3,T4>`, and well as `ValueTuple<T1>` through `ValueTuple<T1,T2,T3,T4>`, respectively.  Each then starts a fluent chain of functions that describe an action-based pattern matching expression. In other words, the method or lambda of type `void A(Tuple<...> valueMatched)` associated with the matching pattern is executed.
 
 Obviously the reasons behind pattern matching is to supply a more functional style to the code. As such, it is common to want to return a value from the match. This is achieved by chaining the functions after `Match().To<ResultType>()`. The reason for using `To<T>()` rather than just providing a second `Match` variant, that returns `T` is due to the way C# handles generics and methods. The rule is simple: either all type parameters can be inferred and so none need be specified, or all type parameters must be specified. As such, the following style would have to be used when, in this case, matching on a tuple of `int`, `string`, `DateTime` and `Color` and returning a `string`:
 
@@ -77,7 +77,7 @@ To explain the above syntax:
 The most basic form that can be used can be demonstrated with two `boolean`'s, as shown in the code examples below:
 
 ``` csharp
-public static bool Xor(Tuple<bool, bool> pair)
+public static bool Xor((bool, bool) pair)
 {
     return pair.Match().To<bool>()
                .With(false, false).Do(x, y => true)
@@ -103,7 +103,7 @@ In the first case, we use `.Match().To<bool>()` to specify we will return a `boo
 In both cases, the pattern is to match specific values and to execute the matching lambda. Also in both cases, we have just stuck to using `With`, but we could simplify both by using `Else`:
 
 ``` csharp
-public static bool Xor(Tuple<bool, bool> pair)
+public static bool Xor((bool, bool) pair)
 {
     return pair.Match().To<bool>()
                .With(false, false).Do(x, y => true)
@@ -112,7 +112,7 @@ public static bool Xor(Tuple<bool, bool> pair)
                .Result();
 }
 
-public static void PrintXorResult(Tuple<bool, bool> pair)
+public static void PrintXorResult((bool, bool) pair)
 {
     value.Match()
          .With(false, false).Do(x, y => Console.WriteLine("True"))
@@ -121,9 +121,9 @@ public static void PrintXorResult(Tuple<bool, bool> pair)
          .Exec();
 }
 ``` 
-One further change can be made to the functional example. We are supplying a parameters, `x` and `y`, which aren't then used. In this case, we can dispense with the lambda and just specify the return value:
+One further change can be made to the functional example. We are supplying parameters, `x` and `y`, which aren't then used. In this case, we can dispense with the lambda and just specify the return value:
 ``` csharp
-public static bool XorV2(Tuple<bool, bool> pair)
+public static bool XorV2((bool, bool) pair)
 {
     return pair.Match().To<bool>()
                .With(false, false).Do(true)
@@ -137,7 +137,7 @@ public static bool XorV2(Tuple<bool, bool> pair)
 In the above examples, we have two patterns (`false, false` and `true, true` that both result in `true`. We can simplify this using `Or`:  
 
 ``` csharp
-public static bool XorV2(Tuple<bool, bool> pair)
+public static bool XorV2((bool, bool) pair)
 {
     return pair.Match().To<bool>()
                .With(false, false).Or(true, true).Do(true)
@@ -149,7 +149,7 @@ public static bool XorV2(Tuple<bool, bool> pair)
 `With` and `Or` work well for matching discrete values, but sometimes we want to match ranges of values. That's where `Where` comes in to play:
 
 ``` csharp
-public static bool IsGray(Tuple<int, int, int> rgb)
+public static bool IsGray((int, int, int) rgb)
 {
     return rgb.Match().To<bool>()
               .Where(r, b, g => r == b && r == g).Do(true)
@@ -162,7 +162,7 @@ public static bool IsGray(Tuple<int, int, int> rgb)
 So far, we've only looked at examples with precise match patterns where there is no overlap of the patterns. In many cases though, the match patterns can overlap. The following function highlights this:
 
 ``` csharp
-public static string BlackOrColors(Tuple<int, int, int> rgb)
+public static string BlackOrColors((int, int, int) rgb)
 {
     return value.Match().To<string>()
                 .Where(r, g, b => r == 0 && g == 0 && b == 0).Do("Black")
@@ -178,7 +178,7 @@ Clearly in this situation, if `r` and `g` and `b` are all 0, all four `Where` cl
 ### Wildcards ###
 Sometimes, we want to match tuples via a "for this value on Item1, and any value for Item2" pattern. For example, consider the following function:
 ``` csharp
-public static bool IsFemale(Tuple<Animal, Gender> details) =>
+public static bool IsFemale((Animal, Gender) details) =>
     details.Match().To<bool>()
            .Where(a, g => g == Gender.Female).Do(true)
            .Else(false)
@@ -188,7 +188,7 @@ We have used a `Where`, but that can be avoided using a wildcard. A wildcard is 
 
 Using a wildcard, we can change the above function to:
 ``` csharp
-public static bool IsFemale(Tuple<Animal, Gender> details) =>
+public static bool IsFemale((Animal, Gender) details) =>
     details.Match().To<bool>()
            .With(__, Gender.Female).Do(true)
            .Else(false)
