@@ -1,24 +1,15 @@
 ## Succinc\<T\> ##
 #### Discriminated unions, pattern matching and partial applications for C# ####
 ----------
-**Current release: v3.0.0**
+**Current release: v3.0.1**
 
 ### Release Notes ###
-The current release of Succinc\<T\> is 3.0.0, which is available as a [nuget package that supports .NET 4.5+, .Net Core and Universal Windows Platform (Windows 10 appstore apps)](https://www.nuget.org/packages/SuccincT/). 
+The current release of Succinc\<T\> is 3.0.1, which is available as a [nuget package that supports .NET 4.5+, .Net Core and Universal Windows Platform (Windows 10 appstore apps)](https://www.nuget.org/packages/SuccincT/). 
 
-This release also includes SuccincT.Json v3.0.0, which is available as a separate [nuget package that supports .NET 4.5+, .Net Core and Universal Windows Platform (Windows 10 appstore apps)](https://www.nuget.org/packages/SuccincT.Json/). SuccincT.Json is dependent on Succinc\<T\>, so will pull that package in as part of the install. Also, please note that this nuget package is also dependent on the Newtonsoft.JSON v4.0.30319 nuget package.
+This release also includes SuccincT.Json v3.0.1, which is available as a separate [nuget package that supports .NET 4.5+, .Net Core and Universal Windows Platform (Windows 10 appstore apps)](https://www.nuget.org/packages/SuccincT.Json/). SuccincT.Json is dependent on Succinc\<T\>, so will pull that package in as part of the install. Also, please note that this nuget package is also dependent on the Newtonsoft.JSON v4.0.30319 or later nuget package.
 
 This release includes:
-* Support for C# 7:
-  * Cons now works via a deconstructor,
-  * Pattern matching of value tuples is now supported,
-  * Indexed enumerations using `(int index, T item)` values.
-* Complete redesign of the nuget packages, which now target .NET Standard version 1.0. This means it can be used with .NET Framework 4.5+, Mono 4.6+, Xamarin.iOS 10.0+, Xamarin.Android 7.0+, UWP 10.0+, Windows 8 apps and Windows Phone 8.1 apps.
-* A bug fix: comparing `Option<T>` to `null` now works as expected (see [Comparing Option<T> to null doesn't work as expected](https://github.com/DavidArno/SuccincT/issues/34) for details).
-* A few breaking changes:
-  * `Union<,>.Creator`, `Union<,,>.Creator` and `Union<,,,>.Creator` methods now return an instance of `IUnionCreator<...>`, rather than `UnionCreator<...>`. The latter types have been made internal classes. See [Fix need to expose UnionCreator<..> classes as public by using interfaces](https://github.com/DavidArno/SuccincT/issues/24) for details.
-  * The `ITupleMatchable` types have been changed to return a value tuple, rather than the older style tuples used previously. See [Restructure pattern matchers to use/support new ValueTuples](https://github.com/DavidArno/SuccincT/issues/16) for details.
-  * `public static ConsResult<T> Cons<T>(this IEnumerable<T> collection)` has been removed and replaced with a deconstructor. See [Make use of C# 7 deconstruct feature to "super charge" IEnumerable<T> cons support](https://github.com/DavidArno/SuccincT/issues/15) for details.
+* Direct support for .NET Framework 4.5+, to prevent this package pulling in multiple dependencies needed for netstandard libraries to work with the .NET framework.
 
 [Release notes for previous versions](VersionHistory)
 
