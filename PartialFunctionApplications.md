@@ -62,6 +62,6 @@ By way of an example, consider the `Directory.Delete()` method. Call `Directory.
 By tail-wise partially applying such methods, new - meaningful - names can be assigned to them: 
 ````csharp
 var delete = Action<string, bool>(Directory.Delete);
-var deleteEmprtyDir = delete.TailApply(false);
+var deleteEmptyDir = delete.TailApply(false);
 var recursivelyDeleteAll = delete.TailApply(true);
 ````
