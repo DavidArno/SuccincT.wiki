@@ -128,5 +128,25 @@ True if the option has a value; else false.
 
 If `HasValue` is true, this will return the value held by the option. Otherwise an `InvalidOperationException` will be thrown.
 
+#### ValueOrDefault ####
+
+    public T ValueOrDefault { get; }**
+
+If `HasValue` is true, this will return the value held by the option. Otherwise it will return `default(T)`.
+
+### Deconstruction ###
+`Maybe<T>` can be deconstructed to `(bool hasValue, T value)`:
+```csharp
+var maybe = Maybe<int>.Some(1);
+var (hasValue, value) = maybe;
+// hasValue == true
+// value == 1
+
+var maybeNot = Maybe<int>.None();
+var (hasValue, value) = maybeNot;
+// hasValue == false
+// value == default
+```
+ 
 ### Extensions ###
 As `Option<T>` and `Maybe<T>` can be converted from one to the other, the extension methods provided for, and or using, `Option<T>` can be used with `Maybe<T>` too. [Please see the `Option<T>` page for more details](Option_T_).

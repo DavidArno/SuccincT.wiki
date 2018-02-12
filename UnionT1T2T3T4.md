@@ -148,6 +148,14 @@ For further details see the [pattern matching options guide](PatternMatchingUnio
 ### Imperative Use ###
 As an alternative to using an union in a functional style, its value can be directly accessed by more traditional, imperative style C# code. Three read-only properties are provided for this purpose:
 
+#### Value ####
+
+````csharp
+public TResult Value<TResult>()
+````
+
+Returns the value of the union directly. If the value of the union is not of the `TResult` type, an `InvalidOperationException` will be thrown.
+
 #### Case ####
 
 ````csharp

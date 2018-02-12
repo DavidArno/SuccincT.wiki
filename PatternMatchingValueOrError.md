@@ -6,8 +6,9 @@ This pattern matching guide is split into the following sections:
 
 - [Pattern matching on discriminated unions](PatternMatchingUnions).
 - [Pattern matching on options](PatternMatchingOptions)
-- Pattern matching on `ValueOrError` - Covered here.
+- [Pattern matching on Success\<T\>](PatternMatchingSuccess)
 - [Pattern matching on tuples](PatternMatchingTuples)
+- Pattern matching on `ValueOrError` - Covered here.
 - [Type-based pattern matching for all other types](PatternMatchingOtherTypesByType)
 - [Value-based pattern matching on all other types](PatternMatchingOtherTypes)
 

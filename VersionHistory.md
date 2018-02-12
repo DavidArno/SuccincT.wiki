@@ -2,6 +2,9 @@
 #### Version history ###
 ----------
 Details of previous releases of Succinc\<T\>:
+**v3.0.1**
+This release includes:
+* Direct support for .NET Framework 4.5+, to prevent this package pulling in multiple dependencies needed for netstandard libraries to work with the .NET framework.
 
 **v3.0.0**
 This release includes:

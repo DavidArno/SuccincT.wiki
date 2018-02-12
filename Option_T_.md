@@ -109,6 +109,26 @@ public T Value { get; }
 ```
 If `HasValue` is true, this will return the value held by the option. Otherwise an `InvalidOperationException` will be thrown.
 
+#### ValueOrDefault ####
+```cs
+public T ValueOrDefault { get; }
+```
+If `HasValue` is true, this will return the value held by the option. Otherwise it will return `default(T)`
+
+### Deconstruction ###
+`Option<T>` can be deconstructed to `(bool hasValue, T value)`:
+```csharp
+var option = Option<int>.Some(1);
+var (hasValue, value) = option;
+// hasValue == true
+// value == 1
+
+var nothing = Option<int>.None();
+var (hasValue, value) = nothing;
+// hasValue == false
+// value == default
+```
+
 ### Extensions ###
 `Option<T>` provides a number of extension methods for manipulating the value, if present.
 
@@ -153,5 +173,15 @@ public static Option<T> Or<T>(this Option<T> option,
                               Func<Option<T>> lazyAnotherOption)
 ```
 Returns `option` if it has a value, otherwise `lazyAnotherOption()` is called, and the result of that function is returned.
+
+#### `Some<T>`() ####
+```cs
+public static Option<T> Some<T>(this T value)
+```
+Returns an `Option<T>` with `Value` set to the value of the item converted. This allows the easy creation of an option from a value, using `var`:
+```cs
+var option = "a string".Some();
+// option is Option<string> and option.Value == "a string"
+```
 
 Finally, a number of extension methods for `IEnumerable<T>`, `IDictionary<T>` and for handling casting and `null` in general types are provided. See [Extension methods for existing types, which use `Option<T>`](ExtensionMethodsUsingOption) for details.

@@ -1,16 +1,19 @@
 ## Succinc\<T\> ##
 #### Discriminated unions, pattern matching and partial applications for C# ####
 ----------
-**Current release: v3.0.1**
+**Current release: v3.1.0**
 
 ### Release Notes ###
-The current release of Succinc\<T\> is 3.0.1, which is available as a [nuget package that supports .NET 4.5+, .Net Core and Universal Windows Platform (Windows 10 appstore apps)](https://www.nuget.org/packages/SuccincT/). 
+The current release of Succinc\<T\> is 3.1.0, which is available as a [nuget package that supports .NET 4.5+, .Net Core and Universal Windows Platform (Windows 10 appstore apps)](https://www.nuget.org/packages/SuccincT/). 
 
-This release also includes SuccincT.Json v3.0.1, which is available as a separate [nuget package that supports .NET 4.5+, .Net Core and Universal Windows Platform (Windows 10 appstore apps)](https://www.nuget.org/packages/SuccincT.Json/). SuccincT.Json is dependent on Succinc\<T\>, so will pull that package in as part of the install. Also, please note that this nuget package is also dependent on the Newtonsoft.JSON v4.0.30319 or later nuget package.
+This release also includes SuccincT.Json v3.1.0, which is available as a separate [nuget package that supports .NET 4.5+, .Net Core and Universal Windows Platform (Windows 10 appstore apps)](https://www.nuget.org/packages/SuccincT.Json/). SuccincT.Json is dependent on Succinc\<T\>, so will pull that package in as part of the install. Also, please note that this nuget package is also dependent on the Newtonsoft.JSON v4.0.30319 or later nuget package.
 
 This release includes:
-* Direct support for .NET Framework 4.5+, to prevent this package pulling in multiple dependencies needed for netstandard libraries to work with the .NET framework.
-
+* Deconstructors for `Option`, `Maybe` and `Success` types.
+* `ValueOrDefault` for `Option` and `Maybe` types.
+* Pattern matching for `Success` type.
+* Cons pattern matching.
+* Accessing Union values directly
 [Release notes for previous versions](VersionHistory)
 
 ----------
