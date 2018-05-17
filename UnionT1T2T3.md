@@ -176,3 +176,14 @@ public T3 Case3 { get; }
 
 If `Case` is `Variant.Case3`, this will return the value held by the union. Otherwise an `InvalidOperationException` will be thrown.
 
+#### HasValueOf\<T> ###
+
+```csharp
+public bool HasValueOf<T>()
+```
+
+For the current case, `Case1`, `Case2` or `Case3`, if that case's type matches `T` then the result is `true`; otherwose it's `false`. For example,
+```csharp
+var union = new Union<int, string, Plants>(2);
+var hasInteger = union.HasValueOf<int>(); // hasInteger will be true
+```
