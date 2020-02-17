@@ -2,6 +2,11 @@
 #### Version history ###
 ----------
 Details of previous releases of Succinc\<T\>:
+**v3.2.0**
+This release includes:
+* A bug fix: The wiki claimed that implicit conversion from `T` to `Maybe<T>` was supported. But this hadn't been implemented. This is now fixed. (see [Add implicit conversion from value to Maybe](https://github.com/DavidArno/SuccincT/pull/50) for details).
+* `HasValueOf<T>` has been added to all three union types. See [Adds HasValue method to unions](https://github.com/DavidArno/SuccincT/pull/53) for details.
+
 **v3.0.1**
 This release includes:
 * Direct support for .NET Framework 4.5+, to prevent this package pulling in multiple dependencies needed for netstandard libraries to work with the .NET framework.

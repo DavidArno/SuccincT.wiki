@@ -26,14 +26,9 @@ Returns an `IConsEnumerable<T>` composed of `head` as the first element and the 
 
 This is a diversion away from standard "cons" features, in that it allows an entire collection of items to be added to the front of another collection. It returns an `IConsEnumerable<T>` composed of the `head` elements, followed by the the `collection` as subsequent elements.
 
-#### ~~`ConsResult<T> Cons<T>()`~~ ####
-~~**`public static ConsResult<T> Cons<T>(this IEnumerable<T> collection)`**~~
-
-This method has been removed, as of 3.0.0, in favour of the tuple deconstructor, described below. Alternatively, `enumeration.ToConsEnumerable().Cons()` can be used for those not yet using C# 7.
-
 #### `var (head, tail) = enumeration` ####
 
-A deconstruct has been added that splits the the cons enumeration into a head and tail "tuple". This feature only works with C# 7. This replaces `ConsResult<T> Cons<T>()`.
+A deconstruct has been added that splits the the cons enumeration into a head and tail "tuple". This feature only works with C# 7 or later. 
 
 ### `SuccincT.Functional.IConsEnumerable<T>` ###
 Any cons enumeration offered by Succint\<T\> implements ``IConsEnumerable<T>`. Those implementations offer the following methods:

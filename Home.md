@@ -1,16 +1,27 @@
 ## Succinc\<T\> ##
 #### Discriminated unions, pattern matching and partial applications for C# ####
 ----------
-**Current release: v3.2.0**
+**Current release: v4.0.0**
 
 ### Release Notes ###
-The current release of Succinc\<T\> is 3.2.0, which is available as a [nuget package that supports .NET 4.5+, .Net Core and Universal Windows Platform (Windows 10 appstore apps)](https://www.nuget.org/packages/SuccincT/). 
+The current release of Succinc\<T\> is v4.0.0, which is available as a [nuget package that supports .NET 4.6.1+, .NET Core v2.0+ and numerous other frameworks (.NET Standard 2.0)](https://www.nuget.org/packages/SuccincT/). 
 
-This release also includes SuccincT.Json v3.2.0, which is available as a separate [nuget package that supports .NET 4.5+, .Net Core and Universal Windows Platform (Windows 10 appstore apps)](https://www.nuget.org/packages/SuccincT.Json/). SuccincT.Json is dependent on Succinc\<T\>, so will pull that package in as part of the install. Also, please note that this nuget package is also dependent on the Newtonsoft.JSON v4.0.30319 or later nuget package.
+This release also includes SuccincT.Json v4.0.0, which is available as a separate [nuget package that supports .NET 4.6.1+, .NET Core v2.0+ and numerous other frameworks (.NET Standard 2.0)](https://www.nuget.org/packages/SuccincT.Json/). SuccincT.Json is dependent on Succinc\<T\>, so will pull that package in as part of the install. Also, please note that this nuget package is also dependent on the Newtonsoft.JSON v12.0+ nuget package.
 
 This release includes:
-* A bug fix: The wiki claimed that implicit conversion from `T` to `Maybe<T>` was supported. But this hadn't been implemented. This is now fixed. (see [Add implicit conversion from value to Maybe](https://github.com/DavidArno/SuccincT/pull/50) for details).
-* `HasValueOf<T>` has been added to all three union types. See [Adds HasValue method to unions](https://github.com/DavidArno/SuccincT/pull/53) for details.
+* **Numerous breaking changes:** 
+  * `Maybe<T>` has been removed. `Option<T>` is now a struct, so this type is no longer needed.
+  * `Either<TLeft, TRight>`, `Option<T>`, `Success<T>`, `ValueOrError` and the `Union<...>` types are now all read-only structs.
+  * The interaction between `Option<T>` and `null` has been rationalised. `null` == `none`, so it isn't possible to have eg `Option<string>.Some(null)`.
+  * `Unit.Ignore<T>(T anything)` has been removed as C# 7's discards (`_`) do the same job, more efficiently.
+  * The `TryParseEnum` methods are now constrained by the generic `struct, Enum` constraint.
+  * In order to better support C# 8's improved pattern matching features, the `Option<T>` discard method has changed.
+
+For more details on these breaking changes, [please see the V4 Breaking Changes page](V4BreakingChanges]).
+
+* [Withers have been added](CopyWith).
+* A new `ValueOrError<TValue, TErrror>` type has been added.
+* Succinc\<T\> is now built against .NET Standard 2.0.
 
 [Release notes for previous versions](VersionHistory)
 
@@ -20,7 +31,7 @@ This release includes:
 #### Discriminated Unions ####
 Succinc\<T\> provides a set of union types ([`Union<T1, T2>`](UnionT1T2), [`Union<T1, T2, T3>`](UnionT1T2T3) and [`Union<T1, T2, T3, T4>`](UnionT1T2T3T4))  where an instance will hold exactly one value of one of the specified types. In addition, the following more specific union types are provided, built-in to Succinc\<T\>:
 
-* [`Option<T>`](Option_T_) (class) and [`Maybe<T>`](Maybe_T_) (struct) that can have the value `Some<T>` or [`none`](None).
+* [`Option<T>`](Option_T_) that can have the value `Some<T>` or [`none`](None).
 * [`Success<T>`](Success_T_) that are either a "success" (effectively `true`) or an error value of `T`.
 * [`Either<TLeft,TRight>`](Either) that provides left/right union support.
 

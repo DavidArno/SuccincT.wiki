@@ -14,30 +14,7 @@ var func = Action(int x => Console.WriteLine(x)).ToUnitFunc();
 // func has the type Func<int,Unit>
 ````
 
-These methods can also be used in conjunction with `Ignore()` (described next) to allow the use of actions/void methods in ternary expressions.
+These methods can also be used in conjunction with a discard to allow the use of actions/void methods in ternary expressions.
 
 #### `Unit.Ignore()` method ####
-`Ignore` is one of those "use with caution" features. It allows you to specify any expression and ignore the result if there is one. Most of the time, you shouldn't be ignoring return values from functions and the like. There are edge cases though where it is useful. By way of example, consider the following method:
-````cs
-void IOptionActionMatcher<T>.Exec()
-{
-    if (_union.Case == Variant.Case1)
-    {
-        _case1FunctionSelector.DetermineResultUsingDefaultIfRequired(_union.Case1);
-    }
-    else
-    {
-        _case2FunctionSelector.DetermineResultUsingDefaultIfRequired(_union.Case2);
-    }
-}
-````
-Using `Ignore`, this can be rewritten to use the ternary operator:
-````cs
-void IOptionActionMatcher<T>.Exec()
-{
-    Ignore(_union.Case == Variant.Case1
-        ? _case1FunctionSelector.DetermineResultUsingDefaultIfRequired(_union.Case1)
-        : _case2FunctionSelector.DetermineResultUsingDefaultIfRequired(_union.Case2));
-}
-````
-(which is how the method is really written in the [`OptionMatcher<T, TResult>` class](https://github.com/DavidArno/SuccincT/blob/master/SuccincT/Options/OptionMatcher%7BT%2CTR%7D.cs).
+As of v4, this method has been removed. C# 7 introduced discards, which provide the same functionality in a more efficient fashion.

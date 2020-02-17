@@ -10,8 +10,7 @@
 * [Extension methods for existing types that use `Option<T>`](ExtensionMethodsUsingOption)
 * [Indexed enumerations](IndexedEnumerations)
 * [`IEnumerable<T>` cons](Cons)
-* [Extension methods for existing types, which use `Option<T>`](ExtensionMethodsUsingOption)
-* [Option parsers](OptionParsers)
+* [Option-based parsers](OptionParsers)
 * [Partial function applications](PartialFunctionApplications)
 * [Pattern matching](PatternMatching)
 * [Pipe Operators](PipeOperators)
@@ -23,7 +22,6 @@
 -----
 - [`Any`](Any)
 - [`Either<TLeft,TRight>`](Either)
-- [`Maybe<T>`](Maybe_T_)
 - [`None`](None)
 - [`Option<T>`](Option_T_)
 - [`Success<T>`](Success_T_)

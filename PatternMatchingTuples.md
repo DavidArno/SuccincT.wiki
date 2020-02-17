@@ -4,11 +4,13 @@
 #### Introduction ####
 This pattern matching guide is split into the following sections:
 
+- [Pattern matching on collections](PatternMatchingCollections).
 - [Pattern matching on discriminated unions](PatternMatchingUnions).
-- [Pattern matching on options](PatternMatchingOptions)
-- [Pattern matching on Success\<T\>](PatternMatchingSuccess)
+- [Pattern matching on `Either<TLeft, TRight>`](PatternMatchingEither).
+- [Pattern matching on `Option<T>`](PatternMatchingOptions)
+- [Pattern matching on `Success<T>`](PatternMatchingSuccess)
 - Pattern matching on tuples - Covered here.
-- [Pattern matching on `ValueOrError`](PatternMatchingValueOrError)
+- [Pattern matching on `ValueOrError` and `ValueOrError<TValue, TError>`](PatternMatchingValueOrError)
 - [Type-based pattern matching for all other types](PatternMatchingOtherTypesByType)
 - [Value-based pattern matching on all other types](PatternMatchingOtherTypes)
 

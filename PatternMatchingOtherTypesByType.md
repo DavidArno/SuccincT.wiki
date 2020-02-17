@@ -1,7 +1,7 @@
 ## Pattern Matching ##
 #### Succinc\<T\> pattern matching guide: Other types, by type ####
 ----------
-[Note: this page needs work as the examples are currently poor. It will be updated soon, but has been written this way as it was blocking the 2.3.0 release]
+[Note: this page needs work as the examples are poor]
 
 #### Introduction ####
 This pattern matching guide is split into the following sections:

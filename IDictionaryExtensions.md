@@ -15,8 +15,8 @@ Succinc\<T\> provides an alternative to this methods by returning an `Option<T>`
 
 ### `TryGetValue` ###
 ````csharp
-public static Option<TValue> 
-    TryGetValue<TKey, TValue>(this IDictionary<TKey, TValue> dictionary, 
-                              TKey key)
+public static Option<TValue> TryGetValue<TKey, TValue>(
+    this IDictionary<TKey, TValue> dictionary,
+    TKey key)
 ````
 If `key` exists in the dictionary, `Some<T>` will be returned, containing the value held by that key. Otherwise `none` is returned.

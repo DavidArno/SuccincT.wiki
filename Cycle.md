@@ -30,11 +30,7 @@ public struct Lights
     public LightState Green { get; }
 
     public Lights(LightState red, LightState amber, LightState green)
-    {
-        Red = red;
-        Amber = amber;
-        Green = green;
-    }
+        => (Red, Amber, Green) = (red, amber, green);
 }
 ````
 
@@ -79,9 +75,8 @@ It's got the things one would typically expect of an imperative approach: a `whi
 
 The `Cycle` method let's us reduce this code considerably:
 ````csharp
-public static IEnumerable<Lights> SequenceTrafficLightDeclarative() =>
-    new List<Lights>
-    {
+public static IEnumerable<Lights> SequenceTrafficLightDeclarative()
+    => new List<Lights> {
         new Lights(LightState.Off, LightState.Off, LightState.On),
         new Lights(LightState.Off, LightState.On, LightState.Off),
         new Lights(LightState.On, LightState.Off, LightState.Off),

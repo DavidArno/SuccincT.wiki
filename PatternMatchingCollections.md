@@ -6,6 +6,7 @@ This pattern matching guide is split into the following sections:
 
 - Pattern matching on collections - Covered here.
 - [Pattern matching on discriminated unions](PatternMatchingUnions).
+- [Pattern matching on `Either<TLeft, TRight>`](PatternMatchingEither).
 - [Pattern matching on options](PatternMatchingOptions)
 - [Pattern matching on Success\<T\>](PatternMatchingSuccess)
 - [Pattern matching on tuples](PatternMatchingTuples)
@@ -13,41 +14,45 @@ This pattern matching guide is split into the following sections:
 - [Type-based pattern matching for all other types](PatternMatchingOtherTypesByType)
 - [Value-based pattern matching on all other types](PatternMatchingOtherTypes)
 
-Do to the way C# resolves extension methods, this feature is currently limited to collections referenced via one of the following data types:
+**WARNING** This document is still work in progress. Having added "cons pattern matching" support for collections, I'm now having major doubts as to its usefulness. So I've left completing this page to a later date. If you come across this and have a real use-case for cons pattern matching that isn't already handled by linq, then raise an issue please so we can discuss it.
+
+---
+
+Due to the way C# resolves extension methods, this feature is currently limited to collections referenced via one of the following data types:
 * `IEnumerable<T>`
 * `IList<T>`
 * `List<T>`
 
-Not that whilst eg an array implements `IEnumerable<T>`, it isn't accessible to an array directly. It needs casting to `IEnumerable<T>` to access it.
+Not that whilst eg an array implements `IEnumerable<T>`, it isn't accessible to an array directly. It needs casting to `IEnumerable<T>` to access it. If this is a problem for you, [please raise an issue](https://github.com/DavidArno/SuccincT/issues/new) and it'll be considered for a future release.
 
 Succinc\<T\> supports two types of pattern matching on collections: "cons matching" and "match mapping". These are explained separately, below.
 
 ### "Cons matching" Syntax ###
-The generalised syntax for "cons matching" collection patterns can be expressed using BNF-like syntax. Unlike with all Succinc\<T\> pattern matching cases, only matching and returning a value is supported for cons matching:
+The generalised syntax for "cons matching" collection patterns can be expressed using BNF-like syntax. Unlike with all Succinc\<T\> pattern matching cases, only matching and returning a value is supported for cons matching. Statement-based matching isn't supported:
+```
+result = {collection}.Match().To<{result type}>()
+    [EmptyExpression|SingleExpression|ConsExpression]...
+    .Result();
 
-    result = {collection}.Match().To<{result type}>()
-                    [EmptyExpression|SingleExpression|ConsExpression]...
-                    .Result();
+EmptyExpression ==>
+    .Empty().Do({result type expression})
 
-    EmptyExpression ==>
-        .Empty().Do({result type expression})
+SingleExpression ==>
+    .Single()[SingleWhereExpression].Do({value} => {result type expression}) |
+    .Single()[SingleWhereExpression].Do({result type expression})
 
-    SingleExpression ==>
-        .Single()[SingleWhereExpression].Do({value} => {result type expression}) |
-        .Single()[SingleWhereExpression].Do({result type expression})
+ConsExpression ==>
+    .Cons()[ConsWhereExpression].Do(({head},{tail}) => {result type expression}) |
+    .Cons()[ConsWhereExpression].Do({result type expression})
 
-    ConsExpression ==>
-        .Cons()[ConsWhereExpression].Do(({head},{tail}) => {result type expression}) |
-        .Cons()[ConsWhereExpression].Do({result type expression})
+SingleWhereExpression ==>
+    .Where({item} => {boolean expression}) |
+    .Where({item} => {boolean expression})
 
-    SingleWhereExpression ==>
-        .Where({item} => {boolean expression}) |
-        .Where({item} => {boolean expression})
-
-    ConsWhereExpression ==>
-        .Where(({head},{tail}) => {boolean expression}) |
-        .Where(({head},{tail}) => {boolean expression})
-
+ConsWhereExpression ==>
+    .Where(({head},{tail}) => {boolean expression}) |
+    .Where(({head},{tail}) => {boolean expression})
+```
 To explain the above syntax:
 
 - `{}` denotes a non-literal, eg `{void expression}` could be the empty expression, `{}`, or something like `Console.WriteLine("hello")`.
@@ -63,11 +68,11 @@ The most basic form is matching on which type a union contains:
 ``` csharp
 var list = new [] {1, 2, 3, 4, 5};
 
-int SumListContents(IEnumerable<int> collection) =>
-    collection.Match().To<int>()
-              .Single().Do(x => x)
-              .Cons().Do((head, tail) => head + SumListContents(tail))
-              .Result();
+int SumListContents(IEnumerable<int> collection) 
+    => collection.Match().To<int>()
+                 .Single().Do(x => x)
+                 .Cons().Do((head, tail) => head + SumListContents(tail))
+                 .Result();
 
 var result = SumListContents(list);
 ``` 
